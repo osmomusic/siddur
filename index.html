@@ -649,6 +649,26 @@ body.ltr .devcredit{left:10px!important;right:auto!important}
 .devcredit{top:calc(3px + env(safe-area-inset-top))!important;left:56px!important;right:auto!important}
 body.ltr .devcredit{left:56px!important}
 @media (min-width:960px) and (hover:hover) and (pointer:fine){ html:not(.touch) .devcredit{top:67px!important} }
+.chbanner{margin:6px 0 18px;padding:18px 18px 16px;border-radius:24px;background:linear-gradient(180deg,#183a6e,#0c2347);color:#fff8e6;border:2px solid #c79c48;
+  box-shadow:0 18px 36px -16px rgba(10,26,56,.6),inset 0 0 0 4px #0c2347,inset 0 0 0 5px rgba(243,220,156,.5);position:relative;overflow:hidden;animation:tileIn .5s both}
+.chbanner::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 0%,rgba(255,214,110,.28),transparent 70%);pointer-events:none}
+.chtop{display:flex;align-items:center;gap:14px;position:relative}
+.chic{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,rgba(255,241,194,.3),rgba(255,255,255,.05));box-shadow:inset 0 0 0 1.5px rgba(243,220,156,.8)}
+.chic svg{width:50px;height:50px}
+.chbanner h2{margin:0;font-family:"Frank Ruhl Libre",serif;font-size:30px;font-weight:900;background:var(--gold-foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chn{margin:4px 0 0;font-size:18px;color:#efe3c4}.chn b{color:#f3dc9c}
+.chflames{display:flex;justify-content:center;gap:9px;margin:14px 0 6px;direction:rtl}
+.chflames span{width:12px;height:30px;border-radius:3px;background:linear-gradient(180deg,#e9dcb8,#b8a27a);position:relative;opacity:.35}
+.chflames span.on{opacity:1}
+.chflames span.on::before{content:"";position:absolute;left:50%;top:-14px;width:10px;height:14px;margin-left:-5px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 70%,#fffbe0,#ffd25a 45%,#ff7a1a);box-shadow:0 0 12px 4px rgba(255,200,90,.55);animation:flick 1.6s ease-in-out infinite alternate}
+.chflames span.shamash{height:40px;margin-inline-start:6px;margin-top:-10px}
+@keyframes flick{0%{transform:scale(1) rotate(-2deg)}100%{transform:scale(1.12,1.2) rotate(2deg)}}
+.chbt{margin:14px 0 6px;font-family:"Frank Ruhl Libre",serif;font-size:18px;color:#f3dc9c;text-align:center;letter-spacing:1px}
+.chb{margin:0 0 8px;padding:10px 12px;border-radius:14px;background:rgba(255,248,230,.08);box-shadow:inset 0 0 0 1px rgba(243,220,156,.35);font-family:"Frank Ruhl Libre",serif;font-size:calc(var(--fs)*.95);line-height:1.8;text-align:center}
+.chsmall{margin:6px 0 0;font-size:15px;color:#e9dcb8;text-align:center}
+.chgo{margin-top:12px;background:var(--gold-foil)!important;color:#0c2347!important;font-weight:800}
+body.hc .chbanner{background:#000;border-color:#ff0;color:#ff0;box-shadow:none} body.hc .chbanner h2{color:#ff0;background:none}
+@media (prefers-reduced-motion:reduce){.chflames span.on::before{animation:none}}
 </style>
 </head>
 <body>
@@ -1675,6 +1695,15 @@ Object.assign(TR,{'סידור חב״ד – תהילת השם':['Chabad Siddur �
 'עוצמת קול':['Volume','Volumen','Volume','Громкость'],'ניווט עליון':['Top navigation','Navegación superior','Navigation','Навигация'],'נגישות וזמני היום':['Accessibility and times','Accesibilidad y horarios','Accessibilité et horaires','Доступность и время'],'מיקום':['Location','Ubicación','Emplacement','Расположение']});
 Object.assign(TR,{'שיר המעלות':['Shir Hamaalot','Shir Hamaalot','Chir Hamaalot','Шир а-маалот'],'לפני ברכת המזון, וכל חמשה עשר שירי המעלות':['Before Grace after meals, and all fifteen Songs of Ascents','Antes de Birkat Hamazón, y los quince Cantos de las Subidas','Avant le Birkat Hamazone, et les quinze Cantiques des degrés','Перед биркат а-мазон и все пятнадцать песен восхождения'],'שיר המעלות לפני ברכת המזון':['Shir Hamaalot before Grace after meals','Shir Hamaalot antes de Birkat Hamazón','Chir Hamaalot avant le Birkat Hamazone','Шир а-маалот перед биркат а-мазон'],'חמשה עשר שירי המעלות':['The fifteen Songs of Ascents','Los quince Cantos de las Subidas','Les quinze Cantiques des degrés','Пятнадцать песен восхождения'],'שיר המעלות – תהילים קכ״ו':['Shir Hamaalot – Psalm 126','Shir Hamaalot – Salmo 126','Chir Hamaalot – Psaume 126','Шир а-маалот – псалом 126']});
 Object.assign(TR,{"חגים וימים מיוחדים": ["Holidays and special days", "Festividades y días especiales", "Fêtes et jours particuliers", "Праздники и особые дни"], "שירים לל״ג בעומר": ["Songs for Lag BaOmer", "Canciones de Lag BaOmer", "Chants de Lag BaOmer", "Песни Лаг ба-Омер"], "ספירת העומר ליום ל״ג": ["Counting the Omer, day 33", "Cuenta del Ómer, día 33", "Compte de l’Omer, 33e jour", "Счёт Омера, день 33"], "סדר נטילת לולב": ["Taking the lulav", "Orden del lulav", "Prise du loulav", "Взятие лулава"], "ברכה ונענועים": ["Blessing and waving", "Bendición y agitación", "Bénédiction et agitation", "Благословение и потрясание"], "לראש חודש": ["Rosh Chodesh", "Rosh Jódesh", "Roch ’Hodech", "Рош ходеш"], "יעלה ויבוא וחצי הלל": ["Yaaleh Veyavo and half Hallel", "Yaalé Veyavó y medio Halel", "Yaalé Véyavo et demi-Hallel", "Яале ве-яво и половина Галеля"], "לשלש רגלים": ["The three festivals", "Las tres festividades", "Les trois fêtes", "Три праздника"], "נרות יום טוב, יעלה ויבוא והלל שלם": ["Yom Tov candles, Yaaleh Veyavo and full Hallel", "Velas de Yom Tov, Yaalé Veyavó y Halel completo", "Bougies de Yom Tov, Yaalé Véyavo et Hallel complet", "Свечи праздника, Яале ве-яво и полный Галель"], "ניסן": ["Nisan", "Nisán", "Nissan", "Нисан"], "ברכת האילנות": ["Blessing on blossoming trees", "Bendición de los árboles", "Bénédiction des arbres", "Благословение деревьев"], "הגדה של פסח": ["Passover Haggadah", "Hagadá de Pésaj", "Haggada de Pessa’h", "Пасхальная Агада"], "סימני הסדר ומה נשתנה": ["Order of the Seder and Mah Nishtanah", "Orden del Séder y Ma Nishtaná", "Ordre du Séder et Ma Nichtana", "Порядок седера и «Ма ништана»"], "סוכות": ["Sukkot", "Sucot", "Souccot", "Суккот"], "ברכת לישב בסוכה": ["Blessing for sitting in the sukkah", "Bendición de la sucá", "Bénédiction de la souccah", "Благословение на сукку"], "שמחת תורה": ["Simchat Torah", "Simjat Torá", "Sim’hat Torah", "Симхат Тора"], "הקפות": ["Hakafot", "Hakafot", "Hakafot", "Акафот"], "שבועות": ["Shavuot", "Shavuot", "Chavouot", "Шавуот"], "נרות יום טוב": ["Yom Tov candles", "Velas de Yom Tov", "Bougies de Yom Tov", "Свечи праздника"], "יוצרות": ["Yotzrot", "Yotzrot", "Yotsrot", "Йоцрот"], "פיוטים לשבתות מיוחדות": ["Piyutim for special Shabbatot", "Piyutim para Shabatot especiales", "Piyoutim des Chabbats particuliers", "Пиюты для особых суббот"], "חנוכה": ["Chanukah", "Janucá", "’Hanouka", "Ханука"], "הדלקת נרות ועל הניסים": ["Candle lighting and Al Hanissim", "Encendido de velas y Al Hanisim", "Allumage et Al Hanissim", "Зажигание свечей и «Аль а-нисим»"], "פורים": ["Purim", "Purim", "Pourim", "Пурим"], "ברכות המגילה, שושנת יעקב ועל הניסים": ["Megillah blessings, Shoshanat Yaakov and Al Hanissim", "Bendiciones de la Meguilá, Shoshanat Yaakov y Al Hanisim", "Bénédictions de la Méguila, Chochanat Yaakov et Al Hanissim", "Благословения Мегилы, «Шошанат Яаков» и «Аль а-нисим»"], "תעניות ואבלות": ["Fasts and mourning", "Ayunos y duelo", "Jeûnes et deuil", "Посты и траур"], "עננו ונחם": ["Anenu and Nachem", "Anenu y Najem", "Anénou et Na’hem", "Аненну и Нахем"], "מנחה לערב שבת": ["Mincha for Friday", "Minjá de víspera de Shabat", "Min’ha du vendredi", "Минха в канун Шабата"], "הודו ופתח אליהו": ["Hodu and Patach Eliyahu", "Hodu y Pataj Eliyahu", "Hodou et Pata’h Eliyahou", "Ходу и Патах Элияу"], "הלל שלם": ["Full Hallel", "Halel completo", "Hallel complet", "Полный Галель"], "חצי הלל": ["Half Hallel", "Medio Halel", "Demi-Hallel", "Половина Галеля"], "סיום ההלל": ["Closing of Hallel", "Cierre del Halel", "Fin du Hallel", "Завершение Галеля"], "יעלה ויבוא": ["Yaaleh Veyavo", "Yaalé Veyavó", "Yaalé Véyavo", "Яале ве-яво"], "הדלקת נרות יום טוב": ["Yom Tov candle lighting", "Encendido de velas de Yom Tov", "Allumage des bougies de Yom Tov", "Зажигание свечей праздника"], "ספירת העומר": ["Counting the Omer", "Cuenta del Ómer", "Compte de l’Omer", "Счёт Омера"], "על הניסים": ["Al Hanissim", "Al Hanisim", "Al Hanissim", "Аль а-нисим"], "עננו": ["Anenu", "Anenu", "Anénou", "Аненну"], "מה נשתנה": ["Mah Nishtanah", "Ma Nishtaná", "Ma Nichtana", "Ма ништана"], "סימני הסדר": ["Order of the Seder", "Orden del Séder", "Ordre du Séder", "Порядок седера"], "שושנת יעקב": ["Shoshanat Yaakov", "Shoshanat Yaakov", "Chochanat Yaakov", "Шошанат Яаков"], "פתח אליהו": ["Patach Eliyahu", "Pataj Eliyahu", "Pata’h Eliyahou", "Патах Элияу"]});
+Object.assign(TR,{'חג חנוכה שמח!':['Happy Chanukah!','¡Feliz Janucá!','’Hanouka Saméa’h !','Счастливой Хануки!'],'ברכות ההדלקה':['The candle-lighting blessings','Bendiciones del encendido','Bénédictions de l’allumage','Благословения при зажигании'],
+'„שהחיינו” מברכים רק בלילה הראשון.':['“Shehecheyanu” is said only on the first night.','«Shehejeyanu» se dice solo la primera noche.','« Chéhé’héyanou » se dit seulement le premier soir.','«Шеэхеяну» говорят только в первый вечер.'],
+'בערב שבת מדליקים לפני הדלקת נרות שבת, בנרות שידלקו עד חצי שעה אחרי צאת הכוכבים.':['On Friday, light before the Shabbat candles, with candles that last until half an hour after nightfall.','El viernes se encienden antes de las velas de Shabat, con velas que duren hasta media hora después de la salida de las estrellas.','Le vendredi, on allume avant les bougies de Chabbat, avec des bougies qui durent jusqu’à une demi-heure après la tombée de la nuit.','В пятницу зажигают до субботних свечей, свечами, которые горят до получаса после выхода звёзд.'],
+'במוצאי שבת מדליקים אחרי הבדלה.':['On Saturday night, light after Havdalah.','El sábado por la noche se encienden después de la Havdalá.','Le samedi soir, on allume après la Havdala.','В исход субботы зажигают после авдалы.'],
+'מדליקים אחרי צאת הכוכבים.':['Light after nightfall.','Se encienden después de la salida de las estrellas.','On allume après la tombée de la nuit.','Зажигают после выхода звёзд.'],
+'לסדר ההדלקה ועל הניסים ›':['Full lighting order and Al Hanissim ›','Orden completo y Al Hanisim ›','Ordre complet et Al Hanissim ›','Полный порядок и «Аль а-нисим» ›'],
+'הלילה –':['Tonight –','Esta noche –','Ce soir –','Сегодня вечером –'],'נר אחד':['one candle','una vela','une bougie','одну свечу'],'נרות':['candles','velas','bougies','свечей'],'מדליקים':['light','se encienden','on allume','зажигают'],
+'הנר הראשון':['the 1st candle','la 1ª vela','la 1re bougie','1-я свеча'],'הנר השני':['the 2nd candle','la 2ª vela','la 2e bougie','2-я свеча'],'הנר השלישי':['the 3rd candle','la 3ª vela','la 3e bougie','3-я свеча'],'הנר הרביעי':['the 4th candle','la 4ª vela','la 4e bougie','4-я свеча'],
+'הנר החמישי':['the 5th candle','la 5ª vela','la 5e bougie','5-я свеча'],'הנר השישי':['the 6th candle','la 6ª vela','la 6e bougie','6-я свеча'],'הנר השביעי':['the 7th candle','la 7ª vela','la 7e bougie','7-я свеча'],'הנר השמיני':['the 8th candle','la 8ª vela','la 8e bougie','8-я свеча']});
 /* ניסוחים שמופיעים בתוך משפטים */
 const TR_RX=[
  [/פסקה (\d+) מתוך (\d+)/, (m,a,b)=>`${T('פסקה')} ${a} ${T('מתוך')} ${b}`],
@@ -2045,7 +2074,7 @@ function renderHome(){
   stopReading(); R_.blocks=[]; updPlayer(); setTab(''); lastMenu='';
   const plan=prayerPlan(); planKey=plan.key; const tod=plan.ids, z=plan.z;
   const P={...(SITE.photo||{})}; if(!/^[\w.-]+\.(jpe?g|png|webp)$/i.test(P.src||'')) P.src='rebbe.jpg';
-  let h=homeHeader(esc(SITE.homeTitle||'המסע של היום'))+`<div class="hero" aria-hidden="false"><div class="ribbon"><span class="orn" aria-hidden="true"></span><b>תהלת ה׳</b><span class="orn r" aria-hidden="true"></span></div><p class="tagline">התפילה שלך, בכל מקום</p></div>`+searchBox()+siteBanner()+(P.on!==false&&P.src?`<figure class="rebbe"><span class="ring"><img src="${esc(P.src)}" alt="${esc(P.caption||'')}" width="640" height="640" decoding="async"></span>${P.caption?`<figcaption>${esc(P.caption)}</figcaption>`:''}</figure>`:'')+`<div class="datepill">${esc(hebDateStr())}</div>`+weekStrip();
+  let h=homeHeader(esc(SITE.homeTitle||'המסע של היום'))+chanukahBanner()+`<div class="hero" aria-hidden="false"><div class="ribbon"><span class="orn" aria-hidden="true"></span><b>תהלת ה׳</b><span class="orn r" aria-hidden="true"></span></div><p class="tagline">התפילה שלך, בכל מקום</p></div>`+searchBox()+siteBanner()+(P.on!==false&&P.src?`<figure class="rebbe"><span class="ring"><img src="${esc(P.src)}" alt="${esc(P.caption||'')}" width="640" height="640" decoding="async"></span>${P.caption?`<figcaption>${esc(P.caption)}</figcaption>`:''}</figure>`:'')+`<div class="datepill">${esc(hebDateStr())}</div>`+weekStrip();
   h+=`<p class="zman">עכשיו: <b>${plan.label}</b> · ${esc(z.loc.name)}<br>זריחה ${hm(z.sunrise)} · חצות ${hm(z.chatzot)} · שקיעה ${hm(z.sunset)} · צאת הכוכבים ${hm(z.tzeit)}${new Date().getDay()===5?` · הדלקת נרות ${hm(z.candles)}`:''}</p>`;
   h+=`<button class="tile light" onclick="toggleVoiceMode()" aria-pressed="${cfg.voiceMode}"><span class="ic" aria-hidden="true">${icoOf('🔊')}</span><span class="t">${cfg.voiceMode?'מצב קולי לליקויי ראייה: פעיל':'הפעל מצב קולי לליקויי ראייה'}<small style="color:var(--muted)">הסידור מקריא לכם – בקול, בנחת, מילה במילה</small></span></button>`;
   h+=`<div class="tiles" role="list" style="margin-top:14px">`;
@@ -2639,6 +2668,31 @@ function renderPanel(){
 function setUi(v){ cfg.ui=v; saveCfg(); applyCfg(); renderPanel(); }
 function markTopnav(id){ document.querySelectorAll('#topnav [data-t]').forEach(a=>{ const t=a.dataset.t; const on= t===''? (id==='') : (id===t || (t==='teh'&&id.startsWith('teh')) || (t==='siddur'&&lastMenu==='siddur'&&id&&!id.startsWith('teh')&&id!=='ask'&&id!=='about')); a.classList.toggle('on',on); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }); }
 (function(){ const v=document.getElementById('sVol'); if(v){ v.value=cfg.vol??1; v.oninput=()=>{ cfg.vol=+v.value; saveCfg(); }; } })();
+
+
+/* ===================== באנר חנוכה בראש דף הבית ===================== */
+function chanukahNight(now=new Date()){
+  for(let k=0;k<=10;k++){ const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-k,12); const h=hebDate(d); if(h&&/^Kislev/i.test(h.month)&&h.day===24){ const n=k+1; return (n>=1&&n<=8)? n : 0; } }
+  return 0;
+}
+const ORD=['','הראשון','השני','השלישי','הרביעי','החמישי','השישי','השביעי','השמיני'];
+function chanukahBanner(){
+  const n=chanukahNight(); if(!n) return '';
+  const wd=new Date().getDay();
+  const note= wd===5? 'בערב שבת מדליקים לפני הדלקת נרות שבת, בנרות שידלקו עד חצי שעה אחרי צאת הכוכבים.' : wd===6? 'במוצאי שבת מדליקים אחרי הבדלה.' : 'מדליקים אחרי צאת הכוכבים.';
+  const bl=[MITZVA+'לְהַדְלִיק נֵר חֲנֻכָּה.', BRACHA+', שֶׁעָשָׂה נִסִּים לַאֲבוֹתֵינוּ בַּיָּמִים הָהֵם בַּזְּמַן הַזֶּה.'];
+  if(n===1) bl.push(BRACHA+', שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ וְהִגִּיעָנוּ לַזְּמַן הַזֶּה.');
+  return `<section class="chbanner" aria-labelledby="chH">
+    <div class="chtop"><span class="chic" aria-hidden="true">${icoOf('🕎')}</span><div><h2 id="chH">חג חנוכה שמח!</h2>
+    <p class="chn">הלילה – <b>הנר ${ORD[n]}</b> · מדליקים <b>${n===1?'נר אחד':n+' נרות'}</b></p></div></div>
+    <div class="chflames" aria-hidden="true">${Array.from({length:8},(_,i)=>`<span class="${i<n?'on':''}"></span>`).join('')}<span class="shamash on"></span></div>
+    <h3 class="chbt">ברכות ההדלקה</h3>
+    ${bl.map(b=>`<p class="chb" lang="he" dir="rtl">${esc(cfg.nikud===false?stripNikud(b):b)}</p>`).join('')}
+    ${n===1?'':`<p class="chsmall">„שהחיינו” מברכים רק בלילה הראשון.</p>`}
+    <p class="chsmall">${note}</p>
+    <button class="ok chgo" onclick="go('chanukah')">לסדר ההדלקה ועל הניסים ›</button>
+  </section>`;
+}
 
 /* ===================== חיפוש באתר ===================== */
 let PENDING_Q=(()=>{ try{ return new URLSearchParams(location.search).get('q')||''; }catch(e){ return ''; } })();
