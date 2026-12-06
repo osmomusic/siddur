@@ -677,6 +677,93 @@ body.hc .chbanner{background:#000;border-color:#ff0;color:#ff0;box-shadow:none} 
 .chsharebox .sh{padding:9px 16px;border-radius:999px;font:inherit;font-size:16px;font-weight:700;text-decoration:none;color:#fff;border:0;cursor:pointer}
 .sh.wa{background:#1fa855}.sh.tg{background:#2a9ed8}.sh.fb{background:#1877f2}.sh.ml{background:#6b6150}.sh.cp{background:var(--gold-foil);color:#0c2347}
 @media (max-width:420px){.chbtns{flex-direction:column}}
+
+/* ===================== עיצוב כחול נקי (לפי ההדמיה) – גובר על הקודמים ===================== */
+:root{--cb-bg:#F1F5FA;--cb-card:#FFFFFF;--cb-line:#E0E8F2;--cb-soft:#EAF1FA;--cb-ic:#E9F1FB;--cb-ink:#173D71;--cb-ink2:#234467;--cb-muted:#52647D;--cb-blue:#376AA2;--cb-btn:#204D80;--cb-grad:linear-gradient(90deg,#316DA7,#14335F)}
+body:not(.hc){--bg1:#F1F5FA;--bg2:#F1F5FA;--card:#fff;--ink:#173D71;--muted:#52647D;--accent:#376AA2;--accent-soft:#EAF1FA;--line:#E0E8F2;--hl:#EAF1FA;--hl-border:#376AA2;--navy:#173D71;--gold:#fff;
+  background:#F1F5FA!important;font-family:Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;color:#173D71}
+body:not(.hc)::before,body:not(.hc)::after{display:none!important}
+body:not(.hc) .skyline{display:none!important}
+/* כותרות */
+body:not(.hc) header.top h1{font-family:Heebo,system-ui,sans-serif!important;font-weight:800!important;background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:#173D71!important;filter:none!important;letter-spacing:0}
+body:not(.hc) h2.grp{font-family:Heebo,sans-serif!important;color:#173D71!important;font-weight:700;letter-spacing:0;justify-content:flex-start;background:none!important}
+body:not(.hc) h2.grp::before,body:not(.hc) h2.grp::after{display:none}
+body:not(.hc) .tile .t,body:not(.hc) .tbrand,body:not(.hc) .tlinks a,body:not(.hc) .prayer h3,body:not(.hc) .datepill,body:not(.hc) .tagline,body:not(.hc) .ribbon b,body:not(.hc) .pbox h3,body:not(.hc) figure.rebbe figcaption,body:not(.hc) .chbanner h2,body:not(.hc) .chbt{font-family:Heebo,system-ui,sans-serif!important}
+/* באנר עליון כחול עם עיגולים (במקום הסרט) */
+body:not(.hc) .hero{position:relative;overflow:hidden;margin:4px 0 18px;padding:22px 22px 20px;border-radius:12px;background:var(--cb-grad);color:#fff;box-shadow:0 8px 20px -12px rgba(20,51,95,.6)}
+body:not(.hc) .hero::after{content:"";position:absolute;inset-inline-end:-40px;top:50%;width:150px;height:150px;margin-top:-75px;border-radius:50%;opacity:.14;
+  box-shadow:0 0 0 1px #fff,0 0 0 19px transparent,0 0 0 20px #fff,0 0 0 37px transparent,0 0 0 38px #fff;pointer-events:none}
+body:not(.hc) .ribbon{gap:0}
+body:not(.hc) .ribbon .orn{display:none}
+body:not(.hc) .ribbon b{background:none!important;box-shadow:none!important;padding:0!important;color:#fff!important;font-size:28px!important;font-weight:800!important}
+body:not(.hc) .tagline{color:#D8E6F8!important;font-size:16px!important;margin-top:4px!important}
+/* כרטיסים לבנים */
+body:not(.hc) .tile,body:not(.hc) .tile.pri,body:not(.hc) .tile.light{background:#fff!important;color:#234467!important;border:1px solid #E0E8F2!important;border-radius:8px!important;box-shadow:0 1px 2px rgba(23,61,113,.05)!important;text-shadow:none!important;filter:none!important}
+body:not(.hc) .tile::before,body:not(.hc) .tile::after{display:none!important}
+body:not(.hc) .tile:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(23,61,113,.35)!important;border-color:#C9D8EA!important}
+body:not(.hc) .tile .t{color:#234467!important;font-weight:700!important;text-shadow:none!important}
+body:not(.hc) .tile .t small{color:#52647D!important;font-weight:400}
+body:not(.hc) .tile .ic{background:#E9F1FB!important;box-shadow:none!important;border-radius:50%!important}
+body:not(.hc) .tile .chev{background:#EAF1FA!important;color:#376AA2!important;box-shadow:none!important}
+body:not(.hc) .tile.pri .ic{background:#E9F1FB!important}
+body:not(.hc) .tiles.home .tile.pri{border-top:3px solid #376AA2!important}
+/* תאריך, חיפוש, כפתורים */
+body:not(.hc) .datepill,body:not(.hc) .sbox,body:not(.hc) .iconbtn,body:not(.hc) .tbtn{background:#fff!important;border:1px solid #E0E8F2!important;box-shadow:none!important;color:#173D71}
+body:not(.hc) .sbox{border-radius:12px!important}
+body:not(.hc) .sbox button,body:not(.hc) .ok,body:not(.hc) .chgo,body:not(.hc) .pacc,body:not(.hc) .psz button.on{background:#204D80!important;color:#fff!important;border:0!important;box-shadow:none!important}
+body:not(.hc) .wd b{background:#EAF1FA!important;border:1px solid #E0E8F2!important;color:#173D71!important;box-shadow:none!important;animation:none!important}
+body:not(.hc) .wd.today b{background:#204D80!important;color:#fff!important;border-color:#204D80!important}
+/* תמונה */
+body:not(.hc) figure.rebbe .ring{background:linear-gradient(135deg,#316DA7,#14335F)!important;box-shadow:0 8px 20px -10px rgba(20,51,95,.6)!important}
+body:not(.hc) figure.rebbe .ring::after{display:none}
+body:not(.hc) figure.rebbe figcaption{color:#173D71!important;letter-spacing:0}
+/* באנר חנוכה – באותו כחול */
+body:not(.hc) .chbanner{background:var(--cb-grad)!important;border:0!important;border-radius:12px!important;box-shadow:0 8px 20px -12px rgba(20,51,95,.6)!important}
+body:not(.hc) .chbanner h2{background:none!important;-webkit-background-clip:initial!important;color:#fff!important}
+body:not(.hc) .chn,body:not(.hc) .chsmall{color:#D8E6F8!important} body:not(.hc) .chn b,body:not(.hc) .chbt{color:#fff!important}
+body:not(.hc) .chgo{background:#fff!important;color:#204D80!important}
+body:not(.hc) .chshare{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.6)!important}
+body:not(.hc) .chb{background:rgba(255,255,255,.1)!important;box-shadow:none!important}
+/* סרגל תחתון ונגן */
+body:not(.hc) .tabbar{background:#fff!important;border:1px solid #E0E8F2!important;box-shadow:0 6px 18px -10px rgba(23,61,113,.3)!important}
+body:not(.hc) .tabbar button{color:#52647D!important}
+body:not(.hc) .tabbar button.on{background:#EAF1FA!important;color:#173D71!important;box-shadow:none!important}
+body:not(.hc) .player{background:#fff!important;border-top:1px solid #E0E8F2!important;box-shadow:0 -4px 14px -8px rgba(23,61,113,.25)!important}
+body:not(.hc) .player .pbtn{border:1px solid #E0E8F2;background:#EAF1FA;color:#173D71}
+body:not(.hc) .player .pbtn.play{background:#204D80!important;color:#fff!important;box-shadow:none!important}
+body:not(.hc) .player .pstat,body:not(.hc) .pvol{color:#52647D!important}
+/* ניווט עליון ולוח צד במחשב */
+body:not(.hc) #topnav{background:#fff!important;border-bottom:1px solid #E0E8F2!important;box-shadow:none!important;backdrop-filter:none!important}
+body:not(.hc) .tbrand{color:#173D71!important}
+body:not(.hc) .tbrand svg path{stroke:#376AA2}
+body:not(.hc) .tlinks a{color:#52647D!important;font-size:16px!important}
+body:not(.hc) .tlinks a.on{background:#EAF1FA!important;color:#173D71!important;box-shadow:none!important;border-radius:12px!important}
+body:not(.hc) .pbox{background:#fff!important;border:1px solid #E0E8F2!important;border-radius:10px!important;box-shadow:none!important;color:#173D71}
+body:not(.hc) .pbox h3{color:#173D71!important}
+body:not(.hc) .pz dd{color:#204D80!important}
+body:not(.hc) .psz button{background:#fff;border-color:#E0E8F2;color:#173D71}
+/* דף התפילה */
+body:not(.hc) .prayer{background:#fff!important;border:1px solid #E0E8F2!important;border-radius:12px!important;box-shadow:0 1px 2px rgba(23,61,113,.05)!important;color:#173D71}
+body:not(.hc) .prayer h3{background:#EAF1FA!important;border:0!important;color:#173D71!important;box-shadow:none!important;border-radius:999px}
+body:not(.hc) .prayer .blk:not(.note):not(:last-child)::after{background:none!important;height:1px;width:80px;opacity:1;background-color:#E0E8F2!important}
+body:not(.hc) .prayer .blk.cur{background:#EAF1FA!important;box-shadow:inset -3px 0 0 #376AA2!important;border-color:transparent!important}
+body:not(.hc) .blk.note{background:#F1F5FA!important;color:#52647D!important}
+body:not(.hc) .crumbs b{color:#173D71}
+body:not(.hc) .card,body:not(.hc) .amsg.bot,body:not(.hc) .acard,body:not(.hc) .remcard{background:#fff!important;border-color:#E0E8F2!important;box-shadow:none!important}
+body:not(.hc) .acard .aic{background:#E9F1FB!important;box-shadow:none!important}
+body:not(.hc) .amsg.me{background:#204D80!important;color:#fff!important}
+body:not(.hc) .achip{background:#EAF1FA;border-color:#E0E8F2;color:#173D71}
+body:not(.hc) .achip.gold{background:#204D80;color:#fff;border-color:#204D80}
+body:not(.hc) .askbar{border-color:#E0E8F2!important}
+body:not(.hc) .askbar button{background:#204D80!important;color:#fff!important}
+body:not(.hc) .bsd{color:#376AA2}
+/* מסך כהה – כחול לילה נקי */
+body.dark:not(.hc){--ink:#E6EEF9;--muted:#9FB2CC;background:#0E1A2B!important;color:#E6EEF9}
+body.dark:not(.hc) .tile,body.dark:not(.hc) .tile.pri,body.dark:not(.hc) .tile.light,body.dark:not(.hc) .datepill,body.dark:not(.hc) .sbox,body.dark:not(.hc) .iconbtn,body.dark:not(.hc) .tbtn,body.dark:not(.hc) .prayer,body.dark:not(.hc) .pbox,body.dark:not(.hc) .tabbar,body.dark:not(.hc) .player,body.dark:not(.hc) #topnav,body.dark:not(.hc) .card,body.dark:not(.hc) .acard,body.dark:not(.hc) .amsg.bot{background:#15243A!important;border-color:#24364F!important;color:#E6EEF9!important}
+body.dark:not(.hc) .tile .t,body.dark:not(.hc) header.top h1,body.dark:not(.hc) h2.grp,body.dark:not(.hc) .prayer,body.dark:not(.hc) .tbrand,body.dark:not(.hc) .pbox h3{color:#E6EEF9!important}
+body.dark:not(.hc) .tile .t small,body.dark:not(.hc) .tabbar button,body.dark:not(.hc) .tlinks a{color:#9FB2CC!important}
+body.dark:not(.hc) .tile .ic,body.dark:not(.hc) .tile .chev,body.dark:not(.hc) .prayer h3,body.dark:not(.hc) .tabbar button.on,body.dark:not(.hc) .tlinks a.on,body.dark:not(.hc) .prayer .blk.cur,body.dark:not(.hc) .wd b{background:#1E3352!important;color:#E6EEF9!important}
+body.dark:not(.hc) .blk.note{background:#122033!important;color:#9FB2CC!important}
 </style>
 </head>
 <body>
@@ -1774,7 +1861,7 @@ function applyCfg(){
   const dark = cfg.theme==='dark' || (cfg.theme==='auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
   document.body.classList.toggle('dark', dark && !cfg.hc);
   let m=document.querySelector('meta[name=theme-color]'); if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m);}
-  m.content = cfg.hc? '#000000' : dark? '#0c1a36' : '#e9dfc8';
+  m.content = cfg.hc? '#000000' : dark? '#0E1A2B' : '#F1F5FA';
 }
 
 /* ===================== דיבור ===================== */
