@@ -669,6 +669,14 @@ body.ltr .devcredit{left:56px!important}
 .chgo{margin-top:12px;background:var(--gold-foil)!important;color:#0c2347!important;font-weight:800}
 body.hc .chbanner{background:#000;border-color:#ff0;color:#ff0;box-shadow:none} body.hc .chbanner h2{color:#ff0;background:none}
 @media (prefers-reduced-motion:reduce){.chflames span.on::before{animation:none}}
+.chbtns{display:flex;gap:10px;margin-top:12px}
+.chbtns .ok{margin-top:0;flex:1;font-size:17px}
+.chshare{background:transparent!important;color:#f3dc9c!important;border:1.5px solid #c79c48!important;box-shadow:none!important;font-weight:700}
+.chsharebox{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.chsharebox[hidden]{display:none}
+.chsharebox .sh{padding:9px 16px;border-radius:999px;font:inherit;font-size:16px;font-weight:700;text-decoration:none;color:#fff;border:0;cursor:pointer}
+.sh.wa{background:#1fa855}.sh.tg{background:#2a9ed8}.sh.fb{background:#1877f2}.sh.ml{background:#6b6150}.sh.cp{background:var(--gold-foil);color:#0c2347}
+@media (max-width:420px){.chbtns{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -1704,6 +1712,7 @@ Object.assign(TR,{'חג חנוכה שמח!':['Happy Chanukah!','¡Feliz Janucá!
 'הלילה –':['Tonight –','Esta noche –','Ce soir –','Сегодня вечером –'],'נר אחד':['one candle','una vela','une bougie','одну свечу'],'נרות':['candles','velas','bougies','свечей'],'מדליקים':['light','se encienden','on allume','зажигают'],
 'הנר הראשון':['the 1st candle','la 1ª vela','la 1re bougie','1-я свеча'],'הנר השני':['the 2nd candle','la 2ª vela','la 2e bougie','2-я свеча'],'הנר השלישי':['the 3rd candle','la 3ª vela','la 3e bougie','3-я свеча'],'הנר הרביעי':['the 4th candle','la 4ª vela','la 4e bougie','4-я свеча'],
 'הנר החמישי':['the 5th candle','la 5ª vela','la 5e bougie','5-я свеча'],'הנר השישי':['the 6th candle','la 6ª vela','la 6e bougie','6-я свеча'],'הנר השביעי':['the 7th candle','la 7ª vela','la 7e bougie','7-я свеча'],'הנר השמיני':['the 8th candle','la 8ª vela','la 8e bougie','8-я свеча']});
+Object.assign(TR,{'שתף עם חברים':['Share with friends','Compartir con amigos','Partager avec des amis','Поделиться с друзьями'],'וואטסאפ':['WhatsApp','WhatsApp','WhatsApp','WhatsApp'],'טלגרם':['Telegram','Telegram','Telegram','Telegram'],'פייסבוק':['Facebook','Facebook','Facebook','Facebook'],'מייל':['Email','Correo','E-mail','Почта'],'העתקת קישור':['Copy link','Copiar enlace','Copier le lien','Копировать ссылку'],'הועתק ✓':['Copied ✓','Copiado ✓','Copié ✓','Скопировано ✓']});
 /* ניסוחים שמופיעים בתוך משפטים */
 const TR_RX=[
  [/פסקה (\d+) מתוך (\d+)/, (m,a,b)=>`${T('פסקה')} ${a} ${T('מתוך')} ${b}`],
@@ -2676,6 +2685,17 @@ function chanukahNight(now=new Date()){
   return 0;
 }
 const ORD=['','הראשון','השני','השלישי','הרביעי','החמישי','השישי','השביעי','השמיני'];
+async function shareChanukah(n){
+  const url='https://siddurchabad.co.il/';
+  const text=`חג חנוכה שמח! 🕎 הלילה מדליקים ${n===1?'נר אחד':n+' נרות'}. ברכות ההדלקה וסידור חב״ד עם הקראה:`;
+  try{ if(navigator.share){ await navigator.share({title:'חג חנוכה שמח!',text,url}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  const box=document.getElementById('chShareBox'); if(box){ box.hidden=!box.hidden; return; }
+}
+function chanukahShareBox(n){
+  const url='https://siddurchabad.co.il/'; const text=`חג חנוכה שמח! 🕎 הלילה מדליקים ${n===1?'נר אחד':n+' נרות'}. ברכות ההדלקה וסידור חב״ד עם הקראה: ${url}`;
+  const e=encodeURIComponent(text);
+  return `<div class="chsharebox" id="chShareBox" hidden><a class="sh wa" href="https://wa.me/?text=${e}" target="_blank" rel="noopener">וואטסאפ</a><a class="sh tg" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text.replace(url,''))}" target="_blank" rel="noopener">טלגרם</a><a class="sh fb" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">פייסבוק</a><a class="sh ml" href="mailto:?subject=${encodeURIComponent('חג חנוכה שמח!')}&body=${e}">מייל</a><button class="sh cp" onclick="navigator.clipboard&&navigator.clipboard.writeText(${JSON.stringify(text).replace(/"/g,'&quot;')}).then(()=>{this.textContent='הועתק ✓';announce('הקישור הועתק')})">העתקת קישור</button></div>`;
+}
 function chanukahBanner(){
   const n=chanukahNight(); if(!n) return '';
   const wd=new Date().getDay();
@@ -2690,7 +2710,7 @@ function chanukahBanner(){
     ${bl.map(b=>`<p class="chb" lang="he" dir="rtl">${esc(cfg.nikud===false?stripNikud(b):b)}</p>`).join('')}
     ${n===1?'':`<p class="chsmall">„שהחיינו” מברכים רק בלילה הראשון.</p>`}
     <p class="chsmall">${note}</p>
-    <button class="ok chgo" onclick="go('chanukah')">לסדר ההדלקה ועל הניסים ›</button>
+    <div class="chbtns"><button class="ok chgo" onclick="go('chanukah')">לסדר ההדלקה ועל הניסים ›</button><button class="ok chshare" onclick="shareChanukah(${n})" aria-label="שתף עם חברים"><span aria-hidden="true">📤</span> שתף עם חברים</button></div>${chanukahShareBox(n)}
   </section>`;
 }
 
