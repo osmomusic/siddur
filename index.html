@@ -36,11 +36,14 @@
  {"@type":"Organization","@id":"https://siddurchabad.co.il/#org","name":"Osmo Softwares","telephone":"+972-50-578-8881","url":"https://siddurchabad.co.il/"}
 ]}
 </script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Noto+Serif+Hebrew:wght@400;500;600;700&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Taamey Frank";src:url("fonts/TaameyFrankCLM-Medium.ttf") format("truetype");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Taamey Frank";src:url("fonts/TaameyFrankCLM-Bold.ttf") format("truetype");font-weight:700 900;font-display:swap}
+
 :root{
   /* סגנון חב״ד קלאסי – כחול נייבי עמוק, זהב, ורקע קלף */
   --bg1:#e9dfc8; --bg2:#f8f3e6; --card:#fffdf7; --ink:#0d2a52; --muted:#6b6150;
@@ -677,6 +680,13 @@ body.hc .chbanner{background:#000;border-color:#ff0;color:#ff0;box-shadow:none} 
 .chsharebox .sh{padding:9px 16px;border-radius:999px;font:inherit;font-size:16px;font-weight:700;text-decoration:none;color:#fff;border:0;cursor:pointer}
 .sh.wa{background:#1fa855}.sh.tg{background:#2a9ed8}.sh.fb{background:#1877f2}.sh.ml{background:#6b6150}.sh.cp{background:var(--gold-foil);color:#0c2347}
 @media (max-width:420px){.chbtns{flex-direction:column}}
+/* כתב בסגנון תנ״כי – Taamey Frank (Culmus, GPL + font exception) */
+.prayer,.prayer .blk,.chb,.vn{font-family:"Taamey Frank","Frank Ruhl Libre",serif!important}
+.prayer .blk:not(.note){font-size:calc(var(--fs)*1.08);line-height:1.9}
+header.top h1,.reader-head h1,h2.grp,.prayer h3,.tile .t,.ribbon b,.chbanner h2,.chbt,figure.rebbe figcaption,.tbrand,.datepill,.tagline{font-family:"Taamey Frank","Frank Ruhl Libre",serif!important}
+.tile .t small{font-family:"Noto Serif Hebrew",serif!important}
+.prayer .blk.tl,.prayer .blk.tl .heb{font-family:"Noto Serif Hebrew",Georgia,serif!important}
+.prayer .blk.tl .heb{font-family:"Taamey Frank","Frank Ruhl Libre",serif!important}
 </style>
 </head>
 <body>
