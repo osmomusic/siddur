@@ -2685,16 +2685,18 @@ function chanukahNight(now=new Date()){
   return 0;
 }
 const ORD=['','הראשון','השני','השלישי','הרביעי','החמישי','השישי','השביעי','השמיני'];
+const ORD_M=['','ראשון','שני','שלישי','רביעי','חמישי','שישי','שביעי','שמיני'];
+function chShareText(n){ return `תפילת חג חנוכה שמח 🕎\nהיום מדליקים נר ${ORD_M[n]} – ${n===1?'נר אחד':n+' נרות'} ושמש.\nברכות ההדלקה וסידור חב״ד עם הקראה:`; }
 async function shareChanukah(n){
   const url='https://siddurchabad.co.il/';
-  const text=`חג חנוכה שמח! 🕎 הלילה מדליקים ${n===1?'נר אחד':n+' נרות'}. ברכות ההדלקה וסידור חב״ד עם הקראה:`;
-  try{ if(navigator.share){ await navigator.share({title:'חג חנוכה שמח!',text,url}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  const text=chShareText(n);
+  try{ if(navigator.share){ await navigator.share({title:'תפילת חג חנוכה שמח',text,url}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
   const box=document.getElementById('chShareBox'); if(box){ box.hidden=!box.hidden; return; }
 }
 function chanukahShareBox(n){
-  const url='https://siddurchabad.co.il/'; const text=`חג חנוכה שמח! 🕎 הלילה מדליקים ${n===1?'נר אחד':n+' נרות'}. ברכות ההדלקה וסידור חב״ד עם הקראה: ${url}`;
+  const url='https://siddurchabad.co.il/'; const text=chShareText(n)+' '+url;
   const e=encodeURIComponent(text);
-  return `<div class="chsharebox" id="chShareBox" hidden><a class="sh wa" href="https://wa.me/?text=${e}" target="_blank" rel="noopener">וואטסאפ</a><a class="sh tg" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text.replace(url,''))}" target="_blank" rel="noopener">טלגרם</a><a class="sh fb" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">פייסבוק</a><a class="sh ml" href="mailto:?subject=${encodeURIComponent('חג חנוכה שמח!')}&body=${e}">מייל</a><button class="sh cp" onclick="navigator.clipboard&&navigator.clipboard.writeText(${JSON.stringify(text).replace(/"/g,'&quot;')}).then(()=>{this.textContent='הועתק ✓';announce('הקישור הועתק')})">העתקת קישור</button></div>`;
+  return `<div class="chsharebox" id="chShareBox" hidden><a class="sh wa" href="https://wa.me/?text=${e}" target="_blank" rel="noopener">וואטסאפ</a><a class="sh tg" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text.replace(url,''))}" target="_blank" rel="noopener">טלגרם</a><a class="sh fb" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">פייסבוק</a><a class="sh ml" href="mailto:?subject=${encodeURIComponent('תפילת חג חנוכה שמח')}&body=${e}">מייל</a><button class="sh cp" onclick="navigator.clipboard&&navigator.clipboard.writeText(${JSON.stringify(text).replace(/"/g,'&quot;')}).then(()=>{this.textContent='הועתק ✓';announce('הקישור הועתק')})">העתקת קישור</button></div>`;
 }
 function chanukahBanner(){
   const n=chanukahNight(); if(!n) return '';
