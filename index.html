@@ -39,654 +39,505 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Noto+Serif+Hebrew:wght@400;500;600;700&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:"Taamey Frank";src:url("fonts/TaameyFrankCLM-Medium.ttf") format("truetype");font-weight:400 600;font-display:swap}
 @font-face{font-family:"Taamey Frank";src:url("fonts/TaameyFrankCLM-Bold.ttf") format("truetype");font-weight:700 900;font-display:swap}
 
+/* ===================== SaaS Premium – אסימוני עיצוב ===================== */
 :root{
-  /* סגנון חב״ד קלאסי – כחול נייבי עמוק, זהב, ורקע קלף */
-  --bg1:#e9dfc8; --bg2:#f8f3e6; --card:#fffdf7; --ink:#0d2a52; --muted:#6b6150;
-  --accent:#b08a3e; --accent-soft:#f1e6cc; --line:#e2d4b2; --hl:#f8edcf; --hl-border:#b08a3e;
-  --navy:#0f2c5c; --gold:#ecd28c;
-  --fs:24px;
+  --bg1:#eef1fa; --bg2:#f7f8fc; --card:#ffffff; --ink:#0b1533; --muted:#5b6785;
+  --accent:#b98a2e; --accent-soft:#eef2ff; --line:rgba(15,30,80,.10); --hl:#eef3ff; --hl-border:#3558e0;
+  --navy:#1e3a9e; --gold:#ffffff; --fs:24px;
+  --btn1:var(--navy); --btn2:color-mix(in srgb,var(--navy) 62%,#6f8dff); --on-btn:#fff;
+  --glass:rgba(255,255,255,.66); --glass2:rgba(255,255,255,.86); --glass-brd:rgba(255,255,255,.85);
+  --tint:rgba(53,88,224,.08); --tint2:rgba(53,88,224,.14); --ring:rgba(53,88,224,.35);
+  --au1:rgba(79,110,247,.20); --au2:rgba(233,196,106,.26); --au3:rgba(122,162,255,.16); --au4:rgba(79,110,247,.10); --dot:rgba(11,21,51,.10);
+  --gold1:#e9c46a; --gold2:#b98a2e;
+  --sh1:0 1px 2px rgba(11,21,51,.04),0 6px 16px -6px rgba(11,21,51,.10);
+  --sh2:0 2px 4px rgba(11,21,51,.04),0 22px 44px -18px rgba(11,21,51,.26);
+  --sh3:0 30px 70px -24px rgba(11,21,51,.38);
+  --r:22px; --r-sm:14px; --r-lg:28px;
+  --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.56,.64,1);
+  --font:"Outfit","Noto Sans Hebrew",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pfont:"Taamey Frank","Frank Ruhl Libre",serif;
+  --gold-foil:linear-gradient(135deg,#b98a2e,#e9c46a 45%,#fff1c2 60%,#d4a84b);
 }
 body.dark{
-  --bg1:#0c1a36; --bg2:#070f22; --card:#0f2142; --ink:#f2ead6; --muted:#a9b2c4; --accent:#d8b260;
-  --accent-soft:#182c52; --line:#26396050; --hl:#2a2614; --hl-border:#d8b260;
-  --navy:#d8b260; --gold:#0c1a36;
+  --bg1:#0a0f22; --bg2:#060915; --card:#11182f; --ink:#eef1fb; --muted:#9aa6c7;
+  --accent:#e9c46a; --accent-soft:#18203f; --line:rgba(255,255,255,.09); --hl:#18224a; --hl-border:#7f9bff;
+  --navy:#a9bbff; --gold:#060915;
+  --btn1:#3f5fe6; --btn2:#7f9bff; --on-btn:#fff;
+  --glass:rgba(20,27,54,.58); --glass2:rgba(17,24,47,.88); --glass-brd:rgba(255,255,255,.09);
+  --tint:rgba(127,155,255,.10); --tint2:rgba(127,155,255,.18); --ring:rgba(127,155,255,.45);
+  --au1:rgba(63,95,230,.30); --au2:rgba(233,196,106,.12); --au3:rgba(120,90,255,.20); --au4:rgba(127,155,255,.10); --dot:rgba(255,255,255,.09);
+  --sh1:0 1px 2px rgba(0,0,0,.3),0 8px 20px -8px rgba(0,0,0,.5);
+  --sh2:0 2px 4px rgba(0,0,0,.3),0 24px 48px -18px rgba(0,0,0,.7);
+  --sh3:0 30px 80px -20px rgba(0,0,0,.8);
 }
-body.dark .warn{background:#3a1d1a;color:#ffd7cf}
-body.dark .card{box-shadow:none}
-body.dark .reader-head{background:linear-gradient(180deg,var(--bg1),rgba(0,0,0,0))}
 body.hc{
   --bg1:#000; --bg2:#000; --card:#000; --ink:#ffef3a; --muted:#ffffff; --accent:#00e5ff;
-  --accent-soft:#1a1a1a; --line:#ffef3a; --hl:#003a66; --hl-border:#00e5ff;
+  --accent-soft:#1a1a1a; --line:#ffef3a; --hl:#003a66; --hl-border:#00e5ff; --navy:#ffef3a; --gold:#000;
+  --btn1:#ffef3a; --btn2:#ffef3a; --on-btn:#000; --glass:#000; --glass2:#000; --glass-brd:#ffef3a; --tint:#1a1a1a; --tint2:#1a1a1a; --ring:#00e5ff;
 }
+
+/* ===================== בסיס ===================== */
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
 body{
-  font-family:Heebo,system-ui,sans-serif;color:var(--ink);
-  background:linear-gradient(180deg,var(--bg1) 0,var(--bg2) 380px) fixed;
-  min-height:100vh;
+  font-family:var(--font);color:var(--ink);line-height:1.5;
+  background:linear-gradient(180deg,var(--bg1) 0,var(--bg2) 460px) fixed;
+  min-height:100vh;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  transition:color .4s var(--ease);
 }
-button{font-family:inherit;color:inherit}
+::selection{background:var(--tint2)}
+button,input,select{font-family:inherit;color:inherit}
+button{-webkit-tap-highlight-color:transparent}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wrap{max-width:720px;margin:0 auto;padding:16px 18px 150px}
-header.top{display:flex;align-items:center;gap:12px;padding:18px 0 8px}
-header.top h1{font-size:40px;font-weight:800;margin:0;flex:1;line-height:1.1}
-.date{color:var(--muted);font-size:16px;margin:2px 0 18px}
-.iconbtn{
-  width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--card);
-  display:grid;place-items:center;font-size:22px;cursor:pointer;flex:none
-}
-.iconbtn:focus-visible,.row:focus-visible,.blk:focus-visible,.pbtn:focus-visible,.big:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
-.big{
-  width:100%;display:flex;align-items:center;gap:14px;padding:18px 18px;margin:0 0 22px;
-  border-radius:22px;border:2px solid var(--accent);background:var(--accent-soft);cursor:pointer;
-  font-size:20px;font-weight:700;text-align:right
-}
-.big .em{font-size:30px}
-.big small{display:block;font-weight:400;font-size:15px;color:var(--muted);margin-top:2px}
-h2.sec{display:flex;align-items:center;gap:10px;font-size:24px;margin:26px 4px 10px}
-h2.sec span.ic{width:38px;height:38px;border-radius:11px;background:var(--accent-soft);display:grid;place-items:center;font-size:19px}
-.card{background:var(--card);border-radius:22px;box-shadow:0 6px 24px rgba(60,40,20,.07);overflow:hidden;border:1px solid var(--line)}
-.row{
-  width:100%;display:flex;align-items:center;gap:14px;padding:18px 18px;min-height:64px;
-  background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;text-align:right;font-size:21px
-}
-.row:last-child{border-bottom:0}
-.row .ic{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:19px;flex:none}
-.row .t{flex:1}
-.row .t small{display:block;font-size:14px;color:var(--muted)}
-.row .chev{color:var(--muted);font-size:22px}
-.reader-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 0;
-  background:linear-gradient(180deg,var(--bg1),rgba(0,0,0,0));backdrop-filter:blur(6px)}
-body.hc .reader-head{background:#000}
-.reader-head h1{flex:1;text-align:center;font-size:24px;margin:0}
-.prayer{font-family:"Frank Ruhl Libre",serif;font-size:var(--fs);line-height:1.95;overflow-wrap:anywhere}
-.prayer h3{font-family:Heebo,sans-serif;font-size:calc(var(--fs)*.82);color:var(--accent);margin:28px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
-body.hc .prayer h3{color:#00e5ff}
-.blk{margin:0 0 6px;padding:8px 12px;border-radius:12px;border:2px solid transparent;cursor:pointer}
-.blk.note{font-family:Heebo,sans-serif;font-size:calc(var(--fs)*.68);color:var(--muted);font-style:normal;background:var(--accent-soft)}
-.blk.cur{background:var(--hl);border-color:var(--hl-border)}
-.blk .b{font-weight:700}
-.player{
-  position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);
-  box-shadow:0 -6px 24px rgba(0,0,0,.08);padding:10px 12px calc(10px + env(safe-area-inset-bottom));
-}
-.player .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px}
-.pbtn{height:60px;min-width:60px;border-radius:18px;border:1px solid var(--line);background:var(--accent-soft);font-size:24px;cursor:pointer;font-weight:700}
-.pbtn.play{flex:1;background:var(--navy);color:var(--gold);border:0;font-size:20px;box-shadow:0 4px 14px rgba(15,42,92,.25)}
-body.hc .pbtn.play{color:#000}
-.pstat{font-size:13px;color:var(--muted);text-align:center;max-width:720px;margin:6px auto 0}
-dialog{border:0;border-radius:24px;padding:0;max-width:520px;width:92vw;background:var(--card);color:var(--ink)}
-dialog::backdrop{background:rgba(0,0,0,.45)}
-.dlg{padding:22px}
-.dlg h2{margin:0 0 14px}
-.field{margin:16px 0}
-.field label{display:block;font-weight:700;margin-bottom:6px;font-size:18px}
-.field small{display:block;color:var(--muted);margin-top:4px;font-size:14px}
-.field select,.field input[type=range]{width:100%;font-size:18px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.sw{display:flex;align-items:center;gap:12px;font-size:18px;padding:10px 0}
-.sw input{width:28px;height:28px}
-.ok{width:100%;height:56px;border-radius:16px;border:0;background:var(--accent);color:#fff;font-size:20px;font-weight:700;margin-top:10px;cursor:pointer}
-.warn{background:#fdecea;color:#7a1f14;border-radius:14px;padding:12px 14px;margin:0 0 16px;font-size:16px}
+.muted{color:var(--muted)}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:10px}
+*{scrollbar-width:thin;scrollbar-color:var(--tint2) transparent}
 
-.vn{font-family:Heebo,sans-serif;font-size:.6em;color:var(--accent);font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
-.gbtn{height:56px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:20px;font-family:"Frank Ruhl Libre",serif;cursor:pointer}
-.gbtn:focus-visible{outline:4px solid var(--accent)}
-.tform{padding:18px;margin-bottom:16px}
-.tform label{display:block;font-weight:700;font-size:18px;margin-bottom:8px}
-.tform input{width:100%;font-size:22px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.tnav{display:flex;gap:10px;margin-top:24px}
-.tnav .big{margin:0}
+/* רקע: אורורה, רשת נקודות והילה שעוקבת אחרי העכבר */
+body::before{content:"";position:fixed;inset:-12%;z-index:-1;pointer-events:none;
+  background:radial-gradient(38% 34% at 16% 10%,var(--au1),transparent 70%),radial-gradient(32% 30% at 88% 6%,var(--au2),transparent 70%),radial-gradient(42% 36% at 62% 98%,var(--au3),transparent 70%);
+  animation:aurora 26s ease-in-out infinite alternate}
+@keyframes aurora{0%{transform:translate3d(-2%,-1%,0) scale(1)}50%{transform:translate3d(2%,2%,0) scale(1.06)}100%{transform:translate3d(-1%,3%,0) scale(1.02)}}
+#glow{position:fixed;left:0;top:0;width:680px;height:680px;margin:-340px 0 0 -340px;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(circle,var(--au4),transparent 65%);opacity:0;transition:opacity .8s;will-change:transform}
+body.hasptr #glow{opacity:1}
+.skyline{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(var(--dot) 1px,transparent 1.6px) 0 0/24px 24px;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 62%);mask-image:linear-gradient(180deg,#000,transparent 62%);
+  will-change:transform}
+#sprog{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none;transform-origin:right center;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--gold1),var(--btn2),var(--btn1));opacity:0;transition:opacity .3s}
+body.ltr #sprog{transform-origin:left center}
+body.scrolled #sprog{opacity:1}
 
+/* ===================== מבנה ===================== */
+.wrap{max-width:760px;margin:0 auto;padding:16px 18px 160px}
 #side{display:none}
-@media (min-width:960px) and (hover:hover) and (pointer:fine){
-  .shell{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
-  #side{display:block;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--card);border-left:1px solid var(--line);padding:18px 12px 120px}
-  .shell>main.wrap{max-width:860px;width:100%;padding:24px 40px 160px}
-  .player{right:300px}
-  .sbrand{display:block;padding:8px 12px 16px;border-bottom:1px solid var(--line);margin-bottom:8px;color:var(--ink);text-decoration:none}
-  .sbrand b{font-size:22px;display:block}
-  .sbrand small{color:var(--muted);font-size:13px}
-  .sgroup{font-size:13px;font-weight:700;color:var(--muted);margin:16px 12px 6px}
-  .sitem{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-size:17px}
-  .sitem:hover{background:var(--accent-soft)}
-  .sitem.on{background:var(--accent-soft);font-weight:700;box-shadow:inset -4px 0 0 var(--accent)}
-  .sitem:focus-visible{outline:3px solid var(--accent)}
-  .sfoot{color:var(--muted);font-size:12px;margin:24px 12px 0}
-  header.top h1{font-size:44px}
-  .prayer{max-width:760px}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
-}
-@media (min-width:1400px) and (hover:hover) and (pointer:fine){ .shell{grid-template-columns:340px 1fr} .player{right:340px} }
-
 #app,#side{zoom:var(--ui,1)}
 .player{zoom:min(var(--ui,1),1.3)}
 dialog{zoom:min(var(--ui,1),1.5);width:calc(92vw / min(var(--ui,1),1.5))}
-header.top{flex-wrap:wrap}
-.reader-head{flex-wrap:wrap}
-.row{flex-wrap:wrap}
 .prayer{zoom:calc(1 / var(--ui,1))}
-.tsz{display:flex;gap:6px;flex:none}
-.tbtn{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:18px;cursor:pointer;color:var(--ink);font-family:Heebo,sans-serif}
-.tbtn small{font-size:12px}
-.tbtn:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
-
-header.top h1{color:var(--ink)}
-body.dark header.top h1{color:var(--ink)}
-h2.sec{color:var(--ink)}
-body.dark h2.sec{color:var(--ink)}
-h2.sec span.ic{background:var(--accent-soft)}
-.row .ic{box-shadow:inset 0 0 0 1px rgba(201,162,39,.35)}
-.big{background:linear-gradient(135deg,var(--accent-soft),var(--card))}
-.ok{background:var(--navy)!important;color:var(--gold)!important}
-.gbtn:hover,.row:hover{background:var(--accent-soft)}
-#side .sitem.on{box-shadow:inset -4px 0 0 var(--accent)}
-body.hc .card{border-top-color:var(--line)}
-body.hc header.top h1,body.hc h2.sec{color:var(--ink)}
-body.hc .pbtn.play,body.hc .ok{background:#ffef3a!important;color:#000!important}
-body.hc h2.sec span.ic{background:#1a1a1a;color:#ffef3a}
-
-/* אריחים צבעוניים */
-.tiles{display:flex;flex-direction:column;gap:14px}
-.tile{position:relative;width:100%;display:flex;align-items:center;gap:16px;min-height:104px;padding:18px 20px;border:0;border-radius:30px;cursor:pointer;
-  color:#fff;text-align:right;font-family:Heebo,sans-serif;overflow:hidden;
-  background:
-    radial-gradient(120% 90% at 85% 10%,rgba(255,255,255,.22),transparent 55%),
-    radial-gradient(90% 80% at 10% 100%,rgba(0,0,0,.10),transparent 60%),
-    linear-gradient(135deg,var(--c1),var(--c2));
-  box-shadow:0 8px 22px rgba(80,50,30,.14)}
-.tile::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:soft-light;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
-.tile .ic{width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:30px;flex:none;position:relative;z-index:1}
-.tile .t{flex:1;font-size:28px;font-weight:800;line-height:1.15;position:relative;z-index:1;text-shadow:0 1px 2px rgba(0,0,0,.12)}
-.tile .t small{display:block;font-size:19px;font-weight:500;opacity:.85;margin-top:6px}
-.tile .chev{font-size:30px;opacity:.85;position:relative;z-index:1}
-.tile:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
-.tile.light{background:var(--card);color:var(--ink);box-shadow:0 6px 18px rgba(80,50,30,.08)}
-.tile.light::after{display:none}
-.tile.light .ic{background:var(--accent-soft)}
-.tile.light .t{font-size:22px;text-shadow:none}
-.tile.light .t small{font-size:16px}
-.c0{--c1:#24497f;--c2:#132e5a} .c1{--c1:#8a3434;--c2:#6b2323} .c2{--c1:#b8924a;--c2:#94722f}
-.c3{--c1:#24566e;--c2:#173d50} .c4{--c1:#4d3f73;--c2:#352a56} .c5{--c1:#93622f;--c2:#74481d}
-.c6{--c1:#132c55;--c2:#0a1a38} .c7{--c1:#2f5f92;--c2:#1f4672}
-/* נגיעות זהב וטיפוגרפיה קלאסית */
-.tile{border:1px solid rgba(236,210,140,.45);box-shadow:0 8px 22px rgba(13,42,82,.18),inset 0 0 0 3px rgba(236,210,140,.12)}
-.tile .ic{background:rgba(236,210,140,.16);box-shadow:inset 0 0 0 1px rgba(236,210,140,.55)}
-.tile .t{font-family:"Frank Ruhl Libre",serif;font-weight:700}
-.tile .t small{font-family:Heebo,sans-serif;font-weight:400}
-.tile .chev{color:#ecd28c}
-.tile.light{border:1px solid var(--line)}
-.tile.light .t{font-family:Heebo,sans-serif}
-header.top h1,.reader-head h1,h2.grp{font-family:"Frank Ruhl Libre",serif}
-header.top h1{color:var(--navy)}
-body.dark header.top h1{color:var(--ink)}
-.bsd{position:absolute;top:calc(8px + env(safe-area-inset-top));left:14px;font-family:"Frank Ruhl Libre",serif;font-size:15px;color:var(--accent);z-index:30;pointer-events:none}
-h2.grp{display:flex;align-items:center;gap:10px;color:var(--navy);font-size:20px}
-h2.grp::before,h2.grp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
-body.dark h2.grp{color:var(--accent)}
-.datepill{border:1px solid var(--line);background:rgba(255,253,247,.7)}
-.wd.today b{background:var(--navy);border-color:var(--accent);color:var(--gold);box-shadow:0 0 0 2px var(--accent)}
-body.dark .wd.today b{color:#0c1a36}
-.tabbar{border-color:var(--accent)}
-.tabbar button.on{background:var(--navy);color:var(--gold)}
-body.dark .tabbar button.on{color:#0c1a36}
-.pbtn.play{border:1px solid var(--accent)}
-.blk.cur{box-shadow:inset -4px 0 0 var(--accent)}
-h2.grp{font-size:18px;color:var(--muted);margin:26px 8px 10px;font-weight:700}
-.datepill{display:inline-block;background:rgba(255,255,255,.55);border-radius:30px;padding:10px 22px;font-size:20px;color:var(--ink);margin:4px 0 6px}
-body.dark .datepill{background:rgba(255,255,255,.08)}
-.week{display:flex;flex-direction:row;justify-content:space-between;gap:6px;margin:22px 0 18px}
-.wd{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1}
-.wd b{width:min(60px,12vw);height:min(60px,12vw);border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);color:var(--muted);font-size:18px;font-family:"Frank Ruhl Libre",serif}
-.wd span{font-size:14px;color:var(--muted)}
-.wd.past b{background:#d6cdca;border-color:#d6cdca;color:#fff}
-.wd.today b{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
-.wd.today span{color:var(--ink);font-weight:700}
-header.top{align-items:flex-start}
-header.top h1{font-size:52px;font-weight:800}
-/* סרגל לשוניות תחתון */
-.tabbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:21;display:flex;justify-content:space-around;
-  background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:40px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.08);max-width:720px;margin:0 auto}
-body.dark .tabbar{background:rgba(34,28,24,.94)}
-.tabbar button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:30px;font-family:Heebo,sans-serif;font-size:14px;color:var(--ink);cursor:pointer}
-.tabbar button .ti{font-size:24px;line-height:1}
-.tabbar button.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
-.tabbar button:focus-visible{outline:3px solid var(--accent)}
-body:not(.reading) .player{display:none}
-body.reading .tabbar{display:none}
-@media (min-width:960px) and (hover:hover) and (pointer:fine){ .tabbar{display:none} body:not(.reading) .player{display:block} }
-body.hc .tile{background:#000;color:#ffef3a;border:2px solid #ffef3a;box-shadow:none}
-body.hc .tile::after{display:none}
-.zman{color:var(--muted);font-size:15px;line-height:1.7;margin:0 4px 14px}
-.zman b{color:var(--ink)}
-.foot{color:var(--muted);font-size:14px;line-height:1.6;margin-top:28px}
-/* סגנון חב״ד – עדיפות אחרונה */
-header.top{flex-wrap:wrap}
-header.top h1{font-size:44px;line-height:1.1;flex:1 1 100%;color:var(--navy)}
-body.dark header.top h1{color:var(--ink)}
-.wd.today b{background:var(--navy);border-color:var(--accent);color:var(--gold);box-shadow:0 0 0 2px var(--accent)}
-.tabbar{border-color:var(--accent)}
-.tabbar button.on{background:var(--navy);color:var(--gold)}
-body.dark .wd.today b,body.dark .tabbar button.on{color:#0c1a36}
-/* תמונת הרבי – מסגרת זהב עגולה */
-figure.rebbe{margin:4px auto 16px;text-align:center}
-figure.rebbe .ring{display:inline-block;position:relative;width:min(200px,52vw);aspect-ratio:1;border-radius:50%;padding:5px;
-  background:conic-gradient(from 0deg,#8a6a2a,#ecd28c,#b08a3e,#fff3c8,#8a6a2a,#ecd28c,#b08a3e,#8a6a2a);
-  box-shadow:0 10px 30px rgba(13,42,82,.35),0 0 0 3px var(--bg2),0 0 0 4px rgba(176,138,62,.6)}
-figure.rebbe .ring::after{content:"";position:absolute;inset:5px;border-radius:50%;pointer-events:none;
-  background:linear-gradient(115deg,transparent 35%,rgba(255,240,200,.35) 50%,transparent 65%);background-size:250% 100%;
-  animation:rebbeShine 7s ease-in-out infinite}
-figure.rebbe img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:inset 0 0 0 2px #0d2a52}
-figure.rebbe figcaption{margin-top:10px;font-family:"Frank Ruhl Libre",serif;font-size:18px;font-weight:700;color:var(--navy);letter-spacing:.5px}
-body.dark figure.rebbe figcaption{color:var(--accent)}
-body.hc figure.rebbe .ring{background:#fff;box-shadow:none}
-@keyframes rebbeShine{0%,60%{background-position:150% 0}100%{background-position:-100% 0}}
-@media (prefers-reduced-motion:reduce){figure.rebbe .ring::after{animation:none;display:none}}
-
-/* ===== גופן מכובד לסידור ===== */
-body{font-family:"Noto Serif Hebrew","Frank Ruhl Libre",serif}
-.tabbar button,.tbtn,.prayer h3,.blk.note,.vn,.tile .t small,.tile.light .t,.zman,.datepill{font-family:"Noto Serif Hebrew",serif}
-header.top h1{font-family:"Frank Ruhl Libre",serif;font-weight:900;letter-spacing:.5px;
-  background:linear-gradient(180deg,var(--navy) 0%,var(--navy) 55%,#24497f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  text-shadow:none;filter:drop-shadow(0 1px 0 rgba(236,210,140,.6))}
-body.dark header.top h1{background:linear-gradient(180deg,#f8eccb,#d8b260);-webkit-background-clip:text;background-clip:text}
-.tile .t{font-weight:700;font-size:26px;letter-spacing:.2px;text-shadow:0 1px 3px rgba(0,0,0,.28)}
-.tile .t small{font-weight:400;font-size:17px;opacity:.9}
-.prayer h3{font-family:"Frank Ruhl Libre",serif;font-weight:700;letter-spacing:.3px}
-
-/* ===== פילטרים: מרקם קלף, הילה ונצנוץ ===== */
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(ellipse at 50% 0%,rgba(236,210,140,.28),transparent 55%),radial-gradient(ellipse at 50% 120%,rgba(13,42,82,.10),transparent 60%)}
-body.dark::before{mix-blend-mode:screen;opacity:.12}
-body.dark::after{background:radial-gradient(ellipse at 50% 0%,rgba(216,178,96,.14),transparent 55%)}
-body.hc::before,body.hc::after{display:none}
-#app,main,.wrap{position:relative;z-index:1}
-.tile{overflow:hidden;isolation:isolate}
-.tile::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:linear-gradient(160deg,rgba(255,255,255,.18) 0%,transparent 38%),
-    repeating-linear-gradient(45deg,rgba(236,210,140,.05) 0 2px,transparent 2px 14px)}
-.tile::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;z-index:0;pointer-events:none;
-  background:linear-gradient(105deg,transparent,rgba(255,240,200,.32),transparent);transform:skewX(-18deg);transition:left .8s ease}
-.tile:hover::after,.tile:focus-visible::after{left:120%}
-.tile.light::before{background:linear-gradient(160deg,rgba(236,210,140,.18),transparent 45%)}
-.tile .ic{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}
-.tabbar{backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);background:color-mix(in srgb,var(--card) 82%,transparent)}
-.datepill{box-shadow:0 4px 14px rgba(13,42,82,.08),inset 0 0 0 1px rgba(236,210,140,.35)}
-
-/* ===== אנימציה בכפתורים ===== */
-.tile{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,filter .25s}
-.tile:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(13,42,82,.28),0 0 0 1px rgba(236,210,140,.7),inset 0 0 0 3px rgba(236,210,140,.18);filter:saturate(1.08) brightness(1.04)}
-.tile:hover .ic{transform:scale(1.1) rotate(-6deg);box-shadow:inset 0 0 0 1px rgba(236,210,140,.9),0 0 16px rgba(236,210,140,.45)}
-.tile:active{transform:scale(.97);transition-duration:.08s}
-.tile .chev{transition:transform .3s}
-a.tile{text-decoration:none;color:#fff}
-.tile:hover .chev{transform:translateX(-5px)}
-.tiles>*{animation:tileIn .55s cubic-bezier(.2,.8,.2,1) both}
-.tiles>*:nth-child(1){animation-delay:.03s}.tiles>*:nth-child(2){animation-delay:.08s}.tiles>*:nth-child(3){animation-delay:.13s}
-.tiles>*:nth-child(4){animation-delay:.18s}.tiles>*:nth-child(5){animation-delay:.23s}.tiles>*:nth-child(6){animation-delay:.28s}
-.tiles>*:nth-child(7){animation-delay:.33s}.tiles>*:nth-child(n+8){animation-delay:.38s}
-@keyframes tileIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
-.iconbtn,.tbtn,.gbtn,.pbtn{transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,background-color .2s}
-.iconbtn:hover,.tbtn:hover,.gbtn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(13,42,82,.16),0 0 0 2px var(--accent)}
-.iconbtn:active,.tbtn:active,.gbtn:active,.pbtn:active{transform:scale(.92)}
-#themeBtn:hover{transform:rotate(-20deg) scale(1.06)}
-.pbtn.play{position:relative;overflow:hidden}
-.pbtn.play::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(236,210,140,.6);animation:pulseGold 2.4s ease-out infinite}
-@keyframes pulseGold{0%{box-shadow:0 0 0 0 rgba(236,210,140,.55)}100%{box-shadow:0 0 0 14px rgba(236,210,140,0)}}
-.tabbar button{transition:background-color .3s,color .3s,transform .2s}
-.tabbar button:active{transform:scale(.9)}
-.tabbar button.on span:first-child,.tabbar button.on .ti{display:inline-block;animation:tabPop .45s cubic-bezier(.34,1.56,.64,1)}
-@keyframes tabPop{0%{transform:scale(.6)}100%{transform:scale(1)}}
-.wd.today b{animation:todayGlow 3s ease-in-out infinite}
-@keyframes todayGlow{0%,100%{box-shadow:0 0 0 2px var(--accent)}50%{box-shadow:0 0 0 2px var(--accent),0 0 14px rgba(236,210,140,.75)}}
-#app>*{animation:viewIn .35s ease both}
+#app>*{animation:viewIn .45s var(--ease) backwards}
 @keyframes viewIn{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .tile:hover{transform:none}
+@keyframes popIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(18px) scale(.985);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0ms)}
+.rv{animation:none!important}
+.rv.in{opacity:1;transform:none}
+
+/* משטח זכוכית משותף */
+.card,.tile,.acard,.pbox,.sbox,.askbar,.amsg.bot,.datepill,.tform,.prayer,.lmenu{
+  background:var(--glass);border:1px solid var(--glass-brd);
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+  box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.35)}
+body.dark .card,body.dark .tile,body.dark .acard,body.dark .pbox,body.dark .sbox,body.dark .askbar,body.dark .amsg.bot,body.dark .datepill,body.dark .tform,body.dark .prayer,body.dark .lmenu{box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.06)}
+
+/* ===================== בס״ד וקרדיט ===================== */
+.bsd{position:absolute;top:calc(8px + env(safe-area-inset-top));left:14px;font-family:var(--pfont);font-size:15px;color:var(--accent);z-index:30;pointer-events:none}
+.devcredit{direction:ltr;position:absolute;top:calc(3px + env(safe-area-inset-top));left:56px;z-index:30;display:block;line-height:0;opacity:.9;transition:opacity .2s,transform .3s var(--spring)}
+.devcredit:hover{opacity:1;transform:scale(1.06)}
+body.hc .devcredit svg *{fill:#ff0!important;stroke:#ff0!important}
+
+/* ===================== כותרת עמוד הבית ===================== */
+header.top{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:26px 0 6px}
+header.top h1{flex:1 1 260px;margin:0;font-size:clamp(34px,7vw,52px);font-weight:800;line-height:1.08;letter-spacing:-.5px;
+  background:linear-gradient(120deg,var(--ink) 20%,var(--btn2) 70%,var(--gold2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--ink)}
+.hact{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-brd);box-shadow:var(--sh1);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6)}
+.tsz{display:flex;gap:6px;flex:none}
+.iconbtn,.tbtn{position:relative;overflow:hidden;width:44px;height:44px;border-radius:50%;border:1px solid transparent;background:transparent;display:grid;place-items:center;font-size:19px;font-weight:700;cursor:pointer;flex:none;color:var(--ink);
+  transition:transform .3s var(--spring),background-color .25s,box-shadow .25s,color .25s}
+.tbtn{display:inline-flex;align-items:baseline;justify-content:center;gap:1px;line-height:44px;white-space:nowrap}
+.tbtn small{font-size:12px}
+h1:focus,h1:focus-visible{outline:none}
+.iconbtn svg{width:21px;height:21px}
+.iconbtn:hover,.tbtn:hover{background:var(--tint2);transform:translateY(-2px);color:var(--navy)}
+.iconbtn:active,.tbtn:active{transform:scale(.9)}
+.reader-head .iconbtn,.reader-head .tbtn{background:var(--glass);border-color:var(--glass-brd);box-shadow:var(--sh1);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+/* כפתור מצב כהה: שמש וירח מתחלפים */
+#themeBtn svg,.themebtn svg{position:absolute;inset:0;margin:auto;transition:transform .6s var(--spring),opacity .35s}
+.themebtn .i-sun{opacity:0;transform:rotate(-90deg) scale(.4)}
+body.dark .themebtn .i-sun{opacity:1;transform:none}
+body.dark .themebtn .i-moon{opacity:0;transform:rotate(90deg) scale(.4)}
+/* כפתור שפה יחיד + תפריט */
+.langbtn{width:auto;padding:0 14px 0 12px;border-radius:999px;display:inline-flex;gap:7px;align-items:center;font-size:14px;font-weight:600;letter-spacing:.6px}
+.langbtn b{font-weight:600}
+.langbtn .car{width:10px;height:10px;opacity:.6;transition:transform .3s var(--ease)}
+.langbtn[aria-expanded=true] .car{transform:rotate(180deg)}
+.lmenu{position:fixed;z-index:80;min-width:200px;padding:6px;border-radius:18px;background:var(--glass2);box-shadow:var(--sh3);transform-origin:top center;animation:menuIn .22s var(--ease) backwards;direction:ltr}
+@keyframes menuIn{from{opacity:0;transform:translateY(-8px) scale(.96)}to{opacity:1;transform:none}}
+.lmenu button{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border:0;border-radius:12px;background:none;font-size:16px;font-weight:500;cursor:pointer;text-align:start;transition:background-color .2s,transform .2s}
+.lmenu button:hover,.lmenu button:focus-visible{background:var(--tint2);transform:translateX(2px)}
+.lmenu button i{font-style:normal;width:30px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:.5px;background:var(--tint2);color:var(--navy)}
+.lmenu button.on{color:var(--navy);font-weight:700}
+.lmenu button.on::after{content:"";margin-inline-start:auto;width:8px;height:8px;border-radius:50%;background:var(--gold1);box-shadow:0 0 0 4px rgba(233,196,106,.25)}
+
+/* תאריך, שבוע, סרט ותמונה */
+.date{color:var(--muted);font-size:16px;margin:2px 0 18px}
+.datepill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 18px;font-size:16px;font-weight:500;color:var(--ink);margin:6px 0}
+.datepill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold1);box-shadow:0 0 0 4px rgba(233,196,106,.25);animation:pulseDot 2.6s ease-in-out infinite}
+@keyframes pulseDot{50%{box-shadow:0 0 0 8px rgba(233,196,106,0)}}
+.week{display:flex;justify-content:space-between;gap:6px;margin:20px 0 18px}
+.wd{display:flex;flex-direction:column;align-items:center;gap:7px;flex:1}
+.wd b{width:min(52px,11.5vw);height:min(52px,11.5vw);border-radius:16px;display:grid;place-items:center;border:1px solid var(--line);background:var(--glass);color:var(--muted);font-size:17px;font-weight:600;transition:transform .3s var(--spring),box-shadow .3s}
+.wd:hover b{transform:translateY(-3px)}
+.wd span{font-size:13px;color:var(--muted)}
+.wd.past b{background:var(--tint);color:var(--muted);border-color:transparent}
+.wd.today b{background:linear-gradient(135deg,var(--btn1),var(--btn2));border-color:transparent;color:var(--on-btn);font-weight:700;box-shadow:0 10px 22px -8px var(--ring);animation:todayGlow 3s ease-in-out infinite}
+.wd.today span{color:var(--ink);font-weight:700}
+@keyframes todayGlow{50%{box-shadow:0 10px 26px -6px var(--ring),0 0 0 5px var(--tint)}}
+.hero{margin:0 0 16px}
+.ribbon{display:flex;align-items:center;gap:10px}
+.ribbon .orn{display:none}
+.ribbon b{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;font-size:15px;font-weight:700;letter-spacing:.3px;color:var(--navy);background:var(--tint);border:1px solid var(--tint2)}
+.ribbon b::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--gold-foil);box-shadow:0 0 12px rgba(233,196,106,.7)}
+.tagline{margin:10px 0 0;font-size:19px;color:var(--muted);font-weight:400}
+figure.rebbe{margin:10px auto 18px;text-align:center}
+figure.rebbe .ring{display:inline-block;position:relative;width:min(190px,48vw);aspect-ratio:1;border-radius:50%;padding:4px;
+  background:conic-gradient(from 0deg,var(--gold1),var(--btn2),#fff1c2,var(--btn1),var(--gold1));
+  box-shadow:var(--sh2),0 0 0 8px var(--tint);animation:floaty 7s ease-in-out infinite;transition:transform .5s var(--ease)}
+figure.rebbe .ring::before{content:"";position:absolute;inset:-14px;border-radius:50%;z-index:-1;background:conic-gradient(from 90deg,var(--au1),var(--au2),var(--au1));filter:blur(22px);opacity:.9}
+figure.rebbe .ring::after{content:"";position:absolute;inset:4px;border-radius:50%;pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);background-size:250% 100%;animation:shine 7s ease-in-out infinite}
+figure.rebbe img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--card)}
+figure.rebbe figcaption{margin-top:12px;font-size:14px;font-weight:600;color:var(--muted);letter-spacing:1px}
+@keyframes shine{0%,60%{background-position:150% 0}100%{background-position:-100% 0}}
+@keyframes floaty{50%{transform:translateY(-6px)}}
+
+/* ===================== אריחים ===================== */
+h2.grp,h2.sec{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700;color:var(--muted);letter-spacing:1.2px;margin:30px 4px 12px}
+h2.grp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+body:not(.ltr) h2.grp::after{background:linear-gradient(270deg,var(--line),transparent)}
+h2.grp::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold1);box-shadow:0 0 0 4px rgba(233,196,106,.22)}
+h2.sec span.ic{width:38px;height:38px;border-radius:12px;background:var(--tint);display:grid;place-items:center;font-size:19px}
+h2.sec .ic svg{width:28px;height:28px}
+.tiles{display:flex;flex-direction:column;gap:12px}
+.tile{--mx:50%;--my:50%;position:relative;isolation:isolate;overflow:hidden;width:100%;display:flex;align-items:center;gap:14px;min-height:88px;padding:14px 16px;border-radius:var(--r);cursor:pointer;
+  color:var(--ink);text-align:start;text-decoration:none;font-size:inherit;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .3s,background-color .3s}
+a.tile{color:var(--ink)}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(260px circle at var(--mx) var(--my),var(--tint2),transparent 65%)}
+.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(200px circle at var(--mx) var(--my),var(--gold1),var(--btn2) 45%,transparent 75%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.tile:hover{transform:translateY(-4px);box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.35)}
+.tile:hover::before,.tile:hover::after,.tile:focus-visible::after{opacity:1}
+.tile:active{transform:scale(.975);transition-duration:.1s}
+.tile .ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:26px;flex:none;
+  background:linear-gradient(145deg,var(--card),var(--accent-soft));border:1px solid var(--line);box-shadow:0 6px 14px -8px rgba(11,21,51,.25);transition:transform .45s var(--spring)}
+.tile .ic svg{width:40px;height:40px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+.tile:hover .ic{transform:scale(1.08) rotate(-5deg)}
+.tile .t{flex:1;min-width:0;font-size:19px;font-weight:700;line-height:1.25;letter-spacing:-.1px}
+.tile .t small{display:block;font-size:14px;font-weight:400;color:var(--muted);margin-top:4px;line-height:1.4}
+.tile .chev{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:18px;flex:none;color:var(--navy);background:var(--tint);transition:transform .35s var(--ease),background-color .3s,color .3s}
+.tile:hover .chev{transform:translateX(-5px);background:var(--btn1);color:var(--on-btn)}
+body.ltr .tile .chev{transform:scaleX(-1)}
+body.ltr .tile:hover .chev{transform:scaleX(-1) translateX(-5px)}
+body.dark .tile:hover .chev{background:var(--btn1)}
+/* אריחים ראשיים – כחול עמוק עם הילת זהב */
+.tile.pri{color:#fff;border-color:rgba(255,255,255,.16);
+  background:radial-gradient(120% 120% at 100% 0%,rgba(233,196,106,.30),transparent 45%),linear-gradient(140deg,#14286e,#2748c8 60%,#5f7df5);
+  box-shadow:0 18px 36px -16px rgba(30,58,158,.65),inset 0 1px 0 rgba(255,255,255,.22);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.tile.pri::before{background:radial-gradient(240px circle at var(--mx) var(--my),rgba(255,255,255,.22),transparent 65%)}
+.tile.pri:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px);box-shadow:0 26px 48px -18px rgba(30,58,158,.8),inset 0 1px 0 rgba(255,255,255,.25)}
+.tile.pri .t small{color:rgba(255,255,255,.78)}
+.tile.pri .ic{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22);box-shadow:none}
+.tile.pri .chev{background:rgba(255,255,255,.16);color:#fff}
+.tile.pri:hover .chev{background:var(--gold1);color:#14286e}
+.tile.light{background:linear-gradient(135deg,var(--tint),var(--glass))}
+.tiles>*{animation:popIn .55s var(--ease) backwards}
+.tiles>*:nth-child(2){animation-delay:.05s}.tiles>*:nth-child(3){animation-delay:.1s}.tiles>*:nth-child(4){animation-delay:.15s}
+.tiles>*:nth-child(5){animation-delay:.2s}.tiles>*:nth-child(6){animation-delay:.25s}.tiles>*:nth-child(n+7){animation-delay:.3s}
+@media (min-width:700px){
+  .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .tiles.home{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tiles.home .tile.pri{flex-direction:column;justify-content:center;text-align:center;min-height:168px;gap:10px;padding:20px 14px}
+  .tiles.home .tile.pri .t{flex:none;font-size:23px}
+  .tiles.home .tile.pri .ic{width:64px;height:64px}
+  .tiles .tile.light{grid-column:1/-1}
 }
-/* אייקונים מצוירים */
-.tile .ic svg{width:48px;height:48px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
-.tile .ic{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.28),rgba(255,255,255,.08))}
-.tile.light .ic{background:radial-gradient(circle at 35% 30%,#fffdf7,#efe2c2)}
-h2.sec .ic svg{width:30px;height:30px;vertical-align:middle}
-.sitem svg{width:26px;height:26px;vertical-align:middle;flex:none}
-/* לוגו האתר */
-figure.logo{margin:6px auto 18px;width:100%;max-width:520px;position:relative;border-radius:22px;padding:3px;
-  background:linear-gradient(135deg,#8a6a2a,#ecd28c,#b08a3e,#fff3c8,#8a6a2a);
-  box-shadow:0 12px 32px rgba(13,42,82,.30)}
-figure.logo img{display:block;width:100%;height:auto;border-radius:19px}
-figure.logo::after{content:"";position:absolute;inset:3px;border-radius:19px;pointer-events:none;
-  background:linear-gradient(115deg,transparent 35%,rgba(255,240,200,.28) 50%,transparent 65%);background-size:250% 100%;animation:rebbeShine 8s ease-in-out infinite}
-body.hc figure.logo{background:#fff;box-shadow:none}
-@media (min-width:900px){figure.logo{max-width:560px}}
-/* לוגו מוטבע */
-figure.logo{margin:22px auto 22px;padding:0;background:none;border-radius:24px;
-  box-shadow:inset 0 0 0 1px rgba(176,138,62,.55),0 1px 0 rgba(255,255,255,.8),0 -1px 0 rgba(13,42,82,.12)}
-figure.logo img{border-radius:24px;position:relative;z-index:0;
-  -webkit-mask-image:radial-gradient(ellipse 120% 115% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 120% 115% at 50% 50%,#000 62%,transparent 100%)}
-figure.logo::before{content:"";position:absolute;inset:0;border-radius:24px;pointer-events:none;z-index:1;
-  box-shadow:inset 0 6px 14px rgba(5,14,32,.55),inset 0 -3px 8px rgba(255,240,200,.18),inset 0 0 0 1px rgba(236,210,140,.35)}
-figure.logo::after{inset:0;border-radius:24px;z-index:2}
-body.hc figure.logo{box-shadow:none}
-/* לוגו בשחור־לבן */
-figure.logo img{filter:grayscale(1) contrast(1.08) brightness(1.02)}
-/* שפות */
+
+/* ===================== רכיבים כלליים ===================== */
+.card{border-radius:var(--r);overflow:hidden}
+.big{position:relative;overflow:hidden;width:100%;display:flex;align-items:center;gap:14px;padding:16px 18px;margin:0 0 22px;border-radius:var(--r);border:1px solid var(--tint2);background:var(--tint);cursor:pointer;font-size:18px;font-weight:700;text-align:start;transition:transform .3s var(--ease),box-shadow .3s,background-color .3s}
+.big:hover{transform:translateY(-2px);box-shadow:var(--sh2);background:var(--tint2)}
+.big .em{font-size:28px}
+.big small{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
+.row{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:16px 18px;min-height:62px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;text-align:start;font-size:18px;transition:background-color .2s}
+.row:last-child{border-bottom:0}
+.row:hover{background:var(--tint)}
+.row .ic{width:40px;height:40px;border-radius:12px;background:var(--tint);display:grid;place-items:center;font-size:19px;flex:none}
+.row .t{flex:1}
+.row .t small{display:block;font-size:14px;color:var(--muted)}
+.row .chev{color:var(--muted);font-size:22px}
+.ok,.sbox button,.pacc,.achip.gold,.askbar button{position:relative;overflow:hidden;border:0;cursor:pointer;color:var(--on-btn);font-weight:700;
+  background:linear-gradient(135deg,var(--btn1),var(--btn2));box-shadow:0 10px 22px -10px var(--ring),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .3s var(--spring),box-shadow .3s,filter .3s}
+.ok:hover,.sbox button:hover,.pacc:hover,.askbar button:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 16px 28px -10px var(--ring),inset 0 1px 0 rgba(255,255,255,.25)}
+.ok:active,.sbox button:active,.pacc:active{transform:scale(.97)}
+.ok{width:100%;height:54px;border-radius:16px;font-size:18px;margin-top:10px}
+.warn{background:#fdecea;color:#7a1f14;border-radius:var(--r-sm);padding:12px 14px;margin:0 0 16px;font-size:16px;border:1px solid #f6c9c2}
+body.dark .warn{background:#3a1d1a;color:#ffd7cf;border-color:#5a2a25}
+.zman{color:var(--muted);font-size:15px;line-height:1.8;margin:0 4px 14px}
+.zman b{color:var(--ink)}
+.foot{color:var(--muted);font-size:14px;line-height:1.7;margin-top:28px}
+section.seo{margin:28px 0 6px;font-size:16px;line-height:1.85;color:var(--muted)}
+section.seo p{margin:0 0 10px}
+.langnote{font-size:15px;color:var(--muted);background:var(--tint);border:1px solid var(--tint2);border-radius:var(--r-sm);padding:9px 14px;margin:0 0 12px}
+.gbtn,.achip,.tabbar button,.tlinks a,.psz button,.lmenu button{position:relative;overflow:hidden}
+.rip{position:absolute;width:220%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;background:currentColor;opacity:.22;transform:scale(0);animation:rip .6s ease-out forwards}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+/* חיפוש */
+.sbox{display:flex;align-items:center;gap:8px;margin:4px 0 16px;padding:6px;padding-inline-start:10px;border-radius:999px;transition:box-shadow .3s,transform .3s var(--ease)}
+.sbox .sic{font-size:18px;padding-inline-start:8px;opacity:.7}
+.sbox input{flex:1;min-width:0;border:0;background:none;font-size:17px;color:var(--ink);padding:10px 4px}
+.sbox input::placeholder,.askbar input::placeholder{color:var(--muted)}
+.sbox input:focus,.askbar input:focus{outline:none}
+.sbox:focus-within,.askbar:focus-within{box-shadow:0 0 0 4px var(--tint2),var(--sh2);transform:translateY(-1px)}
+.sbox button{border-radius:999px;padding:11px 20px;font-size:15px}
+.scount{margin:0 4px 10px;color:var(--muted);font-size:15px}
+#sres .tiles{margin-bottom:18px}
+/* באנר מנוהל */
+.sbanner{margin:4px 0 16px;padding:14px 18px;border-radius:var(--r);font-size:17px;line-height:1.6;text-align:center;font-weight:600;animation:popIn .5s backwards;box-shadow:var(--sh1)}
+.sbanner a{color:inherit;text-decoration:underline}
+.sbanner.s-gold{background:linear-gradient(135deg,#fff6dc,#f3dc9c);color:#3a2c08;border:1px solid #e9c46a}
+.sbanner.s-navy{background:linear-gradient(135deg,#14286e,#2748c8);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.sbanner.s-red{background:linear-gradient(135deg,#b23a3a,#7a1f1f);color:#fff;border:1px solid #e3b4b4}
+
+/* ===================== מסך קריאה ===================== */
+.reader-head{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 0;margin-bottom:6px}
+.reader-head::before{content:"";position:absolute;inset:0 -18px;z-index:-1;background:linear-gradient(180deg,var(--bg1) 30%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}
+.reader-head h1{flex:1;text-align:center;font-size:22px;font-weight:700;margin:0;letter-spacing:-.2px}
+body.ltr .reader-head .iconbtn:first-child{transform:scaleX(-1)}
+.crumbs{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin:-2px 0 12px}
+.crumbs a{color:var(--muted);text-decoration:none;transition:color .2s}
+.crumbs a:hover{color:var(--navy)}
+.crumbs b{color:var(--ink);font-weight:600}
+.prayer{font-family:var(--pfont);font-size:var(--fs);line-height:1.95;overflow-wrap:anywhere;border-radius:var(--r-lg);padding:22px 18px 26px;background:var(--glass2);box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.4)}
+.prayer h3{display:table;margin:26px auto 12px;padding:5px 18px;border-radius:999px;font-family:var(--font);font-size:calc(var(--fs)*.6);font-weight:700;letter-spacing:.4px;color:var(--navy);background:var(--tint);border:1px solid var(--tint2)}
+.prayer h3:first-child{margin-top:4px}
+.blk{margin:0 0 6px;padding:10px 14px;border-radius:16px;border:1.5px solid transparent;cursor:pointer;transition:background-color .3s,border-color .3s,box-shadow .3s,transform .3s var(--ease)}
+.prayer .blk:not(.note){text-align:center;font-family:var(--pfont);font-size:calc(var(--fs)*1.08);line-height:1.9}
+.blk:hover{background:var(--tint)}
+.blk.note{font-family:var(--font);font-size:calc(var(--fs)*.62);line-height:1.7;color:var(--muted);background:var(--tint);border-inline-start:3px solid var(--gold1);border-radius:12px}
+.blk.cur{background:var(--hl);border-color:var(--hl-border);box-shadow:0 0 0 5px var(--tint),0 14px 30px -16px var(--ring);transform:scale(1.008)}
+.blk .b{font-weight:700}
+.vn{font-family:var(--font);font-size:.5em;color:var(--accent);font-weight:700;vertical-align:.3em}
+.chb{font-family:var(--pfont)}
+.prayer .blk.tl{direction:ltr;text-align:center;font-family:var(--font);line-height:1.7}
+.prayer .blk.tl .heb{display:block;direction:rtl;text-align:center;font-family:var(--pfont);font-size:.8em;color:var(--muted);margin-top:4px}
+.prayer .blk.tl .vn{margin-inline-end:6px}
 body.ltr{text-align:left}
 body.ltr .prayer{direction:rtl;text-align:right}
-body.ltr .tile{text-align:left}
-body.ltr .tile .chev{transform:scaleX(-1)}
-body.ltr .bsd{left:14px;right:auto}
-body.ltr .reader-head .iconbtn:first-child{transform:scaleX(-1)}
-.langnote{font-size:15px;color:var(--muted);background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 12px}
-.langbtn{font-size:22px}
-/* באנר מנוהל */
-.sbanner{margin:4px 0 16px;padding:14px 18px;border-radius:18px;font-size:19px;line-height:1.6;text-align:center;font-family:"Frank Ruhl Libre",serif;font-weight:700;animation:tileIn .5s both}
-.sbanner a{color:inherit;text-decoration:underline}
-.sbanner.s-gold{background:linear-gradient(135deg,#f6e7bf,#e7cd88);color:#0d2a52;border:1px solid #b08a3e}
-.sbanner.s-navy{background:linear-gradient(135deg,#1b3a6e,#0f2c5c);color:#f3e2ac;border:1px solid #b08a3e}
-.sbanner.s-red{background:linear-gradient(135deg,#a33535,#7a1f1f);color:#fff;border:1px solid #e3b4b4}
-body.hc .sbanner{background:#000;color:#ff0;border:2px solid #ff0}
-/* חיפוש */
-.sbox{display:flex;align-items:center;gap:8px;margin:2px 0 14px;padding:6px 6px 6px 8px;background:var(--card);border:1px solid var(--line);border-radius:30px;box-shadow:0 4px 14px rgba(13,42,82,.08),inset 0 0 0 1px rgba(236,210,140,.3)}
-.sbox .sic{font-size:20px;padding-inline-start:8px}
-.sbox input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:19px;color:var(--ink);padding:10px 4px}
-.sbox input:focus{outline:none}
-.sbox:focus-within{box-shadow:0 0 0 3px var(--accent)}
-.sbox button{border:0;border-radius:24px;padding:10px 18px;background:var(--navy);color:var(--gold);font:inherit;font-weight:700;cursor:pointer}
-body.dark .sbox button{color:#0c1a36}
-.scount{margin:0 4px 10px;color:var(--muted);font-size:16px}
-#sres .tiles{margin-bottom:18px}
-section.seo{margin:28px 0 6px;font-size:17px;line-height:1.85;color:var(--muted)}
-section.seo p{margin:0 0 10px}
-/* תעתיק */
-.prayer .blk.tl{direction:ltr;text-align:left;font-family:"Noto Serif Hebrew","Frank Ruhl Libre",Georgia,serif;line-height:1.75}
-.prayer .blk.tl .heb{display:block;direction:rtl;text-align:right;font-family:"Frank Ruhl Libre",serif;font-size:.78em;color:var(--muted);margin-top:4px}
-.prayer .blk.tl .vn{margin-inline-end:6px}
-/* קרדיט פיתוח */
-.devcredit{direction:ltr;position:absolute;top:calc(6px + env(safe-area-inset-top));right:12px;z-index:30;display:block;line-height:0;opacity:.92;transition:opacity .2s,transform .2s}
-.devcredit:hover{opacity:1;transform:scale(1.04)}
-body.dark .devcredit text[fill="var(--navy)"]{fill:#f2ead6}
-body.dark .devcredit path{stroke:#f2ead6}
-body.hc .devcredit svg *{fill:#ff0!important;stroke:#ff0!important}
-/* מתזכר */
-.remcard{padding:20px 18px;font-size:18px;line-height:1.7}
-.remcard fieldset{border:1px solid var(--line);border-radius:14px;padding:6px 14px 12px;margin:12px 0}
+body.pf-sans{--pfont:"Noto Sans Hebrew",system-ui,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.gbtn{height:54px;border-radius:14px;border:1px solid var(--line);background:var(--glass);font-size:18px;font-weight:600;cursor:pointer;transition:transform .3s var(--spring),background-color .2s,box-shadow .2s,color .2s}
+.gbtn:hover{transform:translateY(-3px);background:linear-gradient(135deg,var(--btn1),var(--btn2));color:var(--on-btn);box-shadow:0 10px 20px -10px var(--ring)}
+.gbtn:active{transform:scale(.92)}
+.tform{padding:18px;margin-bottom:16px;border-radius:var(--r)}
+.tform label{display:block;font-weight:700;font-size:17px;margin-bottom:8px}
+.tform input{width:100%;font-size:20px;padding:12px 14px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--card);color:var(--ink);transition:box-shadow .2s,border-color .2s}
+.tform input:focus{outline:none;border-color:var(--hl-border);box-shadow:0 0 0 4px var(--tint2)}
+.tnav{display:flex;gap:10px;margin-top:24px}
+.tnav .big{margin:0}
+
+/* ===================== נגן צף ===================== */
+.player{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;max-width:720px;margin-inline:auto;padding:10px 12px;border-radius:26px;
+  background:var(--glass2);border:1px solid var(--glass-brd);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);box-shadow:var(--sh3),inset 0 1px 0 rgba(255,255,255,.35);animation:dockIn .5s var(--ease) backwards}
+@keyframes dockIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.player .in{display:flex;align-items:center;justify-content:center;gap:8px}
+.pbtn{position:relative;overflow:hidden;height:52px;min-width:52px;border-radius:50%;border:1px solid var(--line);background:var(--tint);font-size:19px;cursor:pointer;font-weight:700;display:grid;place-items:center;color:var(--ink);transition:transform .3s var(--spring),background-color .2s,box-shadow .2s}
+.pbtn svg{width:20px;height:20px}
+.pbtn:hover{transform:translateY(-2px);background:var(--tint2)}
+.pbtn:active{transform:scale(.9)}
+.pbtn.play{flex:1;max-width:320px;border-radius:999px;border:0;padding:0 26px;font-size:17px;color:var(--on-btn);background:linear-gradient(135deg,var(--btn1),var(--btn2));box-shadow:0 12px 24px -10px var(--ring),inset 0 1px 0 rgba(255,255,255,.25)}
+.pbtn.play::after{content:"";position:absolute;inset:0;border-radius:inherit;animation:pulseRing 2.6s ease-out infinite}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 var(--ring)}100%{box-shadow:0 0 0 14px transparent}}
+.pstat{font-size:12px;color:var(--muted);text-align:center;margin:6px auto 0}
+.pstat:empty{display:none}
+.pvol{display:none;align-items:center;gap:8px;color:var(--muted)}
+.pvol input{accent-color:var(--btn1);width:120px}
+body:not(.reading) .player{display:none}
+body.reading .tabbar{display:none}
+
+/* ===================== סרגל לשוניות צף ===================== */
+.tabbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:21;display:flex;justify-content:space-around;gap:2px;max-width:560px;margin:0 auto;padding:6px;border-radius:26px;
+  background:var(--glass2);border:1px solid var(--glass-brd);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);box-shadow:var(--sh3),inset 0 1px 0 rgba(255,255,255,.35)}
+.tabbar button{position:relative;flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px 7px;border-radius:20px;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;transition:color .3s,background-color .3s,transform .25s var(--spring)}
+.tabbar button .ti{line-height:0}
+.tabbar button .ti svg{width:23px;height:23px;transition:transform .45s var(--spring)}
+.tabbar button:hover{color:var(--ink)}
+.tabbar button:active{transform:scale(.92)}
+.tabbar button.on{color:var(--navy);font-weight:700;background:var(--tint2)}
+.tabbar button.on .ti svg{transform:translateY(-1px) scale(1.12)}
+.tabbar button.on::after{content:"";position:absolute;bottom:3px;width:16px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold1),var(--btn2))}
+
+/* ===================== חלון הגדרות ===================== */
+dialog{border:1px solid var(--glass-brd);border-radius:var(--r-lg);padding:0;max-width:520px;background:var(--glass2);color:var(--ink);box-shadow:var(--sh3);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8)}
+dialog[open]{animation:dlgIn .4s var(--ease) backwards}
+@keyframes dlgIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+dialog::backdrop{background:rgba(6,9,21,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fade .3s backwards}
+@keyframes fade{from{opacity:0}}
+.dlg{padding:24px}
+.dlg h2{margin:0 0 16px;font-size:22px;font-weight:800;letter-spacing:-.3px}
+.field{margin:16px 0}
+.field label{display:block;font-weight:600;margin-bottom:7px;font-size:16px}
+.field small{display:block;color:var(--muted);margin-top:5px;font-size:13.5px;line-height:1.6}
+.field select,.psel,.remcard select,.remcard input[type=time]{width:100%;font-size:16px;padding:11px 14px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--card);color:var(--ink);transition:box-shadow .2s,border-color .2s;cursor:pointer}
+.field select:hover,.psel:hover{border-color:var(--ring)}
+.field select:focus,.psel:focus{outline:none;border-color:var(--hl-border);box-shadow:0 0 0 4px var(--tint2)}
+.field input[type=range]{width:100%;accent-color:var(--btn1);height:28px}
+.sw{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:500;padding:10px 0;cursor:pointer}
+.sw input[type=checkbox],.tgl{appearance:none;-webkit-appearance:none;flex:none;width:46px;height:26px;border-radius:999px;background:var(--tint2);border:1px solid var(--line);position:relative;cursor:pointer;transition:background .3s}
+.sw input[type=checkbox]::after,.tgl::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25);transition:inset-inline-start .35s var(--spring)}
+.sw input[type=checkbox]:checked,.tgl:checked{background:linear-gradient(135deg,var(--btn1),var(--btn2));border-color:transparent}
+.sw input[type=checkbox]:checked::after,.tgl:checked::after{inset-inline-start:22px}
+
+/* ===================== מתזכר ===================== */
+.remcard{padding:20px 18px;font-size:17px;line-height:1.7}
+.remcard fieldset{border:1px solid var(--line);border-radius:var(--r-sm);padding:6px 14px 12px;margin:12px 0}
 .remcard legend{font-weight:700;padding:0 6px;color:var(--navy)}
-.remcard .sw{display:flex;align-items:center;gap:10px;margin:8px 0}
-.remcard .sw input{width:22px;height:22px;accent-color:var(--navy)}
+.remcard .sw{margin:4px 0}
 .remcard .sw small{color:var(--muted)}
-.remcard .sw2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
-.remcard input[type=time],.remcard select{font:inherit;font-size:17px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
-.remcard .row2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.remcard .sw2,.remcard .row2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.remcard select,.remcard input[type=time]{width:auto;padding:7px 12px}
 .remprev{margin:4px 0 14px;padding-inline-start:20px}
 .remprev small{color:var(--muted)}
-.remcard .ok.big{width:100%;font-size:20px;padding:14px}
-/* שאל שאלה */
-.asksub{margin:-6px 0 18px;color:var(--muted);font-size:18px}
+.remcard .ok.big{width:100%;font-size:18px;padding:14px;display:block;text-align:center;margin-bottom:0}
+
+/* ===================== שאל שאלה ===================== */
+.asksub{margin:-2px 0 18px;color:var(--muted);font-size:17px}
 .askgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
-.acard{display:flex;align-items:center;gap:12px;text-align:start;padding:16px 14px;min-height:92px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:18px;line-height:1.4;cursor:pointer;box-shadow:0 6px 18px rgba(13,42,82,.08);transition:transform .2s,box-shadow .2s;animation:tileIn .5s both}
-.acard:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(13,42,82,.16),0 0 0 1px var(--accent)}
+.acard{--mx:50%;--my:50%;position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;text-align:start;padding:12px;min-height:78px;border-radius:20px;color:var(--ink);font-size:15.5px;font-weight:500;line-height:1.35;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s;animation:popIn .5s var(--ease) backwards}
+.acard::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(200px circle at var(--mx) var(--my),var(--tint2),transparent 65%)}
+.acard:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.acard:hover::before{opacity:1}
 .acard:active{transform:scale(.97)}
-.acard .aic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
-.asklog{display:flex;flex-direction:column;gap:12px;margin-bottom:110px}
-.amsg{max-width:88%;padding:14px 16px;border-radius:20px;font-size:19px;line-height:1.75;animation:tileIn .35s both}
-.amsg.me{align-self:flex-start;background:var(--navy);color:var(--gold);border-end-start-radius:6px}
-.amsg.bot{align-self:flex-end;background:var(--card);border:1px solid var(--line);border-end-end-radius:6px;box-shadow:0 4px 14px rgba(13,42,82,.07)}
+.acard .aic{position:relative;flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:var(--tint);border:1px solid var(--tint2)}
+.asklog{display:flex;flex-direction:column;gap:12px;margin-bottom:120px}
+.amsg{max-width:88%;padding:14px 16px;border-radius:22px;font-size:17px;line-height:1.75;animation:popIn .4s var(--ease) backwards}
+.amsg.me{align-self:flex-start;color:#fff;background:linear-gradient(135deg,var(--btn1),var(--btn2));border-end-start-radius:6px;box-shadow:0 12px 24px -12px var(--ring)}
+.amsg.bot{align-self:flex-end;border-end-end-radius:6px}
 .amsg.bot small{color:var(--muted)}
 body.ltr .amsg.me{align-self:flex-end} body.ltr .amsg.bot{align-self:flex-start}
 .achips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.achip{border:1px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:20px;padding:7px 14px;font:inherit;font-size:16px;cursor:pointer}
-.achip.gold{background:var(--navy);color:var(--gold);border-color:var(--navy)}
-body.dark .achip.gold{color:#0c1a36}
-.askbar{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:20;display:flex;gap:8px;align-items:center;max-width:760px;margin:0 auto;padding:6px 6px 6px 8px;background:var(--card);border:1px solid var(--line);border-radius:30px;box-shadow:0 8px 24px rgba(13,42,82,.15)}
-.askbar input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:19px;color:var(--ink);padding:10px 12px}
-.askbar input:focus{outline:none}
-.askbar:focus-within{box-shadow:0 0 0 3px var(--accent)}
-.askbar button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:var(--gold);font-size:22px;font-weight:800;cursor:pointer}
-@media (min-width:960px) and (hover:hover) and (pointer:fine){ .askbar{left:calc(300px + 24px)} }
+.achip{border:1px solid var(--tint2);background:var(--tint);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:15px;font-weight:500;cursor:pointer;transition:transform .3s var(--spring),background-color .2s}
+.achip:hover{transform:translateY(-2px);background:var(--tint2)}
+.askbar{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:20;display:flex;gap:8px;align-items:center;max-width:720px;margin:0 auto;padding:6px;padding-inline-start:10px;border-radius:999px;background:var(--glass2);box-shadow:var(--sh3);transition:box-shadow .3s,transform .3s var(--ease)}
+.askbar input{flex:1;min-width:0;border:0;background:none;font-size:17px;color:var(--ink);padding:10px 12px}
+.askbar button{flex:none;width:46px;height:46px;border-radius:50%;font-size:20px}
 @media (min-width:700px){ .askgrid{grid-template-columns:repeat(3,1fr)} }
-.acard{font-size:16px;padding:12px 10px;gap:9px;min-height:80px;line-height:1.35}
-.acard .aic{width:38px;height:38px;font-size:19px}
-@media (max-width:360px){.askgrid{grid-template-columns:1fr}}
-/* טאבלט – אותו מבנה כמו בטלפון, ממורכז ומרווח */
-@media (min-width:600px) and (not ((hover:hover) and (pointer:fine))), (min-width:600px) and (max-width:959px){
-  main.wrap{max-width:760px;margin-inline:auto}
-  .tabbar{max-width:640px;margin-inline:auto}
-  .askbar{max-width:720px}
-  .player .in{max-width:720px;margin-inline:auto}
-  header.top h1{font-size:46px}
-  .tile{min-height:112px}
-  figure.rebbe .ring{width:min(240px,40vw)}
-}
-/* מכשירי מגע (טאבלט) – תמיד מבנה של טלפון */
-html.touch #side{display:none!important}
-html.touch .shell{display:block!important}
-html.touch .shell>main.wrap{max-width:760px!important;margin-inline:auto!important;padding:20px 16px 170px!important}
-html.touch .tabbar{display:flex!important;max-width:640px;margin-inline:auto}
-html.touch body.reading .tabbar{display:none!important}
-html.touch body:not(.reading) .player{display:none!important}
-html.touch .player{right:0!important}
-html.touch .player .in{max-width:720px;margin-inline:auto}
-html.touch .askbar{left:12px!important;max-width:720px}
-/* ===================== עיצוב יוקרתי ===================== */
-:root{--gold-foil:linear-gradient(135deg,#8a6524 0%,#d9b765 22%,#fff1c2 38%,#c79c48 55%,#f3dc9c 72%,#8a6524 100%)}
-/* רקע: דוגמת זהב עדינה על קלף */
-body::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23b08a3e' stroke-opacity='.11' stroke-width='1'%3E%3Cpath d='M36 4l8 14 14 8-14 8-8 14-8-14-14-8 14-8z'/%3E%3Ccircle cx='36' cy='26' r='3'/%3E%3Cpath d='M0 62h72M0 64h72' stroke-opacity='.05'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.55}
-/* כותרת ראשית עם קישוט זהב */
-header.top h1{position:relative;padding-bottom:14px}
-header.top h1::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:150px;height:10px;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 10'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%23b08a3e' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%23d9b765'/%3E%3Cstop offset='1' stop-color='%23b08a3e' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 5h62M88 5h62' stroke='url(%23g)' stroke-width='1.4'/%3E%3Cpath d='M75 0l5 5-5 5-5-5z' fill='%23c79c48'/%3E%3Ccircle cx='66' cy='5' r='1.6' fill='%23c79c48'/%3E%3Ccircle cx='84' cy='5' r='1.6' fill='%23c79c48'/%3E%3C/svg%3E") no-repeat center/contain}
-body.ltr header.top h1::after{inset-inline-start:0}
-/* אריחים: אבני חן עם מסגרת זהב כפולה */
-.tile{border-radius:26px;border:1px solid rgba(236,210,140,.55);
-  box-shadow:0 14px 34px -10px rgba(10,26,56,.45),0 2px 6px rgba(10,26,56,.18),inset 0 0 0 1px rgba(255,241,194,.08),inset 0 0 0 5px rgba(10,26,56,.12),inset 0 0 0 6px rgba(236,210,140,.22)}
-.tile::before{background:radial-gradient(120% 90% at 85% 0%,rgba(255,241,194,.22),transparent 55%),linear-gradient(160deg,rgba(255,255,255,.10) 0%,transparent 40%),repeating-linear-gradient(45deg,rgba(236,210,140,.045) 0 2px,transparent 2px 14px)}
-.tile .t{font-family:"Frank Ruhl Libre",serif;font-weight:700;letter-spacing:.3px}
-.tile .t small{font-family:"Noto Serif Hebrew",serif;font-style:normal;opacity:.88;letter-spacing:.1px}
-.tile .ic{border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,241,194,.35),rgba(255,255,255,.06));box-shadow:inset 0 0 0 1.5px rgba(236,210,140,.75),0 0 0 4px rgba(10,26,56,.15)}
-.tile .chev{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:rgba(10,26,56,.22);box-shadow:inset 0 0 0 1px rgba(236,210,140,.6);color:#f3dc9c}
-.tile.light{background:linear-gradient(160deg,#fffdf7,#f6ecd4);color:var(--ink);border:1px solid #d9c592;box-shadow:0 10px 26px -12px rgba(10,26,56,.3),inset 0 0 0 5px #fffdf7,inset 0 0 0 6px rgba(176,138,62,.35)}
-.tile.light .ic{background:radial-gradient(circle at 35% 30%,#fffdf7,#efe2c2)}
-/* כותרות קבוצה עם יהלום */
-h2.grp{letter-spacing:1.5px;font-size:19px}
-h2.grp::before{background:linear-gradient(90deg,transparent,#c79c48)}
-h2.grp::after{background:linear-gradient(90deg,#c79c48,transparent)}
-h2.grp{background:radial-gradient(circle,#c79c48 0 3px,transparent 3.5px) center/8px 8px no-repeat}
-/* תאריך, חיפוש וכפתורים */
-.datepill{border:1px solid #d9c592;background:linear-gradient(180deg,rgba(255,253,247,.95),rgba(246,236,212,.9));box-shadow:0 6px 18px -8px rgba(10,26,56,.25),inset 0 0 0 3px rgba(255,253,247,.9),inset 0 0 0 4px rgba(176,138,62,.25);font-family:"Frank Ruhl Libre",serif;letter-spacing:.3px}
-.sbox{border:1px solid #d9c592;box-shadow:0 8px 22px -12px rgba(10,26,56,.3),inset 0 0 0 1px rgba(255,241,194,.6)}
-.sbox button,.ok,.pbtn.play{background:linear-gradient(180deg,#183a6e,#0c2347)!important;color:#f3dc9c!important;box-shadow:inset 0 1px 0 rgba(255,241,194,.25),0 6px 14px -6px rgba(10,26,56,.5)}
-.iconbtn,.tbtn{border:1px solid #d9c592;background:linear-gradient(180deg,#fffdf7,#f4e9cf);box-shadow:0 4px 10px -6px rgba(10,26,56,.35),inset 0 0 0 1px rgba(255,255,255,.7)}
-/* סרגל תחתון כחול עמוק עם זהב */
-.tabbar{background:linear-gradient(180deg,rgba(18,44,86,.96),rgba(9,26,54,.97))!important;border:1px solid rgba(236,210,140,.6)!important;box-shadow:0 14px 34px -10px rgba(5,14,32,.6),inset 0 1px 0 rgba(255,241,194,.18)}
-.tabbar button{color:#efe3c4}
-.tabbar button.on{background:var(--gold-foil)!important;color:#0c2347!important;font-weight:800;box-shadow:0 4px 12px -4px rgba(0,0,0,.4)}
-/* פסקאות התפילה: קלף עם שוליים מוזהבים */
-.prayer .blk.cur{background:linear-gradient(180deg,rgba(248,237,207,.9),rgba(241,228,192,.85));box-shadow:inset -4px 0 0 #c79c48,0 6px 16px -10px rgba(10,26,56,.35)}
-.prayer h3{color:#8a6524;letter-spacing:.6px}
-.card,.amsg.bot,.acard{border-color:#e0cf9f}
-.acard .aic{background:radial-gradient(circle at 35% 30%,#fffdf7,#efe2c2);box-shadow:inset 0 0 0 1px #c79c48}
-.amsg.me{background:linear-gradient(180deg,#183a6e,#0c2347);color:#f3dc9c}
-figure.rebbe figcaption{font-size:17px;letter-spacing:2px}
-/* מסך כהה – לילה כחול עם זהב */
-body.dark .tile.light{background:linear-gradient(160deg,#13284f,#0d1d3c);color:#f2ead6;border-color:rgba(216,178,96,.5);box-shadow:inset 0 0 0 5px #0f2142,inset 0 0 0 6px rgba(216,178,96,.3)}
-body.dark .datepill,body.dark .iconbtn,body.dark .tbtn{background:linear-gradient(180deg,#13284f,#0d1d3c);border-color:rgba(216,178,96,.5);box-shadow:none}
-body.dark .prayer .blk.cur{background:linear-gradient(180deg,#22305a,#1b2850)}
-body.hc .tabbar{background:#000!important;border-color:#ff0!important} body.hc .tabbar button,body.hc .tabbar button.on{background:#000!important;color:#ff0!important}
-/* ===================== עיצוב ירושלים – לפי ההדמיה ===================== */
-/* רקע אבן ירושלמית + קו רקיע */
-body{background:linear-gradient(180deg,#f3ead8 0%,#efe3cb 55%,#e8d8b8 100%)}
-body::before{opacity:.6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='96'%3E%3Cg fill='none' stroke='%23b99a68' stroke-opacity='.18' stroke-width='1.2'%3E%3Cpath d='M0 0h160M0 48h160M0 96h160M40 0v48M120 0v48M0 48v48M80 48v48M160 48v48'/%3E%3C/g%3E%3Cg fill='%23c9ad7c' fill-opacity='.05'%3E%3Crect x='2' y='2' width='36' height='44' rx='3'/%3E%3Crect x='82' y='50' width='76' height='44' rx='3'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.skyline{position:fixed;left:0;right:0;bottom:0;height:min(32vh,260px);z-index:0;pointer-events:none;opacity:.55;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d9c39a'/%3E%3Cstop offset='1' stop-color='%23c4a574'/%3E%3C/linearGradient%3E%3ClinearGradient id='d' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f6dc8a'/%3E%3Cstop offset='1' stop-color='%23b8892f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23s)' d='M0 260V190h60v-20h40v20h50v-40h30v-30h14v30h30v40h70v-25h50v25h60v-50h18v-40h10v40h18v50h80v-30h60v30h46c4-28 22-52 52-58v-12h8v12c30 6 48 30 52 58h40v-35h70v35h60v-60h16l8-30 8 30h16v60h70v-20h50v20h60v70z'/%3E%3Cpath fill='url(%23d)' d='M774 190c4-28 22-52 52-58v-12h8v12c30 6 48 30 52 58z'/%3E%3Cg fill='%23a8875a' fill-opacity='.5'%3E%3Crect x='0' y='230' width='1200' height='30'/%3E%3C/g%3E%3Cpath d='M0 236h1200M0 248h1200' stroke='%23b99a68' stroke-opacity='.5'/%3E%3C/svg%3E") no-repeat bottom center/cover}
-body.dark{background:linear-gradient(180deg,#0b1730 0%,#14284a 55%,#2a3550 100%)}
-body.dark::before{opacity:.5;background-image:radial-gradient(1px 1px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 32% 8%,#fff6,transparent),radial-gradient(1.5px 1.5px at 58% 14%,#fff7,transparent),radial-gradient(1px 1px at 78% 22%,#fff6,transparent),radial-gradient(1px 1px at 90% 6%,#fff5,transparent),radial-gradient(1px 1px at 45% 28%,#fff5,transparent)}
-body.dark .skyline{opacity:.9;filter:brightness(.55) saturate(1.2) drop-shadow(0 -6px 30px rgba(255,190,90,.25))}
-body.hc .skyline{display:none}
-#app,#dpanel,#topnav{position:relative;z-index:1}
+@media (max-width:360px){ .askgrid{grid-template-columns:1fr} }
 
-/* כותרת וסרט זהב */
-.hero{margin:-4px 0 16px}
-.ribbon{display:flex;align-items:center;gap:12px}
-.ribbon b{display:inline-block;padding:6px 26px;border-radius:999px;background:var(--gold-foil);color:#0c2347;font-family:"Frank Ruhl Libre",serif;font-size:24px;font-weight:900;letter-spacing:.5px;box-shadow:0 6px 16px -6px rgba(10,26,56,.45),inset 0 1px 0 rgba(255,255,255,.6)}
-.ribbon .orn{width:70px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 12'%3E%3Cpath d='M0 6h46' stroke='%23c79c48' stroke-width='1.4'/%3E%3Cpath d='M46 6c6-6 12-6 14 0s-8 6-8 0 6-4 10 0' fill='none' stroke='%23c79c48' stroke-width='1.4'/%3E%3Ccircle cx='68' cy='6' r='2' fill='%23c79c48'/%3E%3C/svg%3E") no-repeat center/contain}
-.ribbon .orn.r{transform:scaleX(-1)}
-.tagline{margin:8px 0 0;font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--ink);letter-spacing:.4px}
-header.top h1::after{display:none}
-
-/* אריחים: כחול עם מסגרת זהב (ראשיים) ושמנת (משניים) */
-.tile{background:linear-gradient(180deg,#fffdf7,#f5ecd8)!important;color:#0d2a52!important;border:1px solid #dcc790!important;
-  box-shadow:0 10px 24px -14px rgba(10,26,56,.45),inset 0 0 0 4px #fffdf7,inset 0 0 0 5px rgba(199,156,72,.35)!important}
-.tile::before{background:radial-gradient(120% 90% at 85% 0%,rgba(255,241,194,.35),transparent 55%)!important}
-.tile .t{text-shadow:none!important}
-.tile .t small{color:#5d5442!important;opacity:1!important}
-.tile .ic{background:radial-gradient(circle at 35% 30%,#fffdf7,#f1e4c3)!important;box-shadow:inset 0 0 0 1.5px #c79c48!important}
-.tile .chev{background:#0d2a52!important;color:#f3dc9c!important;box-shadow:none!important}
-.tile.pri{background:linear-gradient(180deg,#183a6e 0%,#0c2347 100%)!important;color:#fff8e6!important;border:2px solid #c79c48!important;
-  box-shadow:0 16px 30px -14px rgba(10,26,56,.6),inset 0 0 0 4px #0c2347,inset 0 0 0 5px rgba(243,220,156,.55)!important}
-.tile.pri .t small{color:#e9dcb8!important}
-.tile.pri .ic{background:radial-gradient(circle at 35% 30%,rgba(255,241,194,.25),rgba(255,255,255,.04))!important;box-shadow:inset 0 0 0 1.5px rgba(243,220,156,.8)!important}
-.tile.pri .chev{background:transparent!important;color:#f3dc9c!important;box-shadow:inset 0 0 0 1px rgba(243,220,156,.7)!important}
-body.dark .tile:not(.pri){background:linear-gradient(180deg,#fbf3df,#efe2c2)!important}
-body.dark .tile.pri{background:linear-gradient(180deg,#fffdf5,#f2e6c8)!important;color:#0d2a52!important;border-color:#c79c48!important;box-shadow:0 16px 30px -14px rgba(0,0,0,.6),inset 0 0 0 4px #fffdf5,inset 0 0 0 5px rgba(199,156,72,.4)!important}
-body.dark .tile.pri .t small{color:#5d5442!important}
-body.dark .tile.pri .chev{background:#0d2a52!important}
-body.hc .tile,body.hc .tile.pri{background:#000!important;color:#ffef3a!important;border:2px solid #ffef3a!important;box-shadow:none!important}
-body.hc .tile .t small{color:#ffef3a!important}
-
-/* פריסת כרטיסים בטאבלט ובמחשב: 3 בשורה, הראשיים גבוהים וממורכזים */
-@media (min-width:700px){
-  .tiles.home{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .tiles.home .tile{min-height:96px;padding:14px 16px}
-  .tiles.home .tile.pri{flex-direction:column;justify-content:center;text-align:center;min-height:150px;gap:8px}
-  .tiles.home .tile.pri .t{flex:none;font-size:30px}
-  .tiles.home .tile.pri .chev{order:3}
-  .tiles.home .tile.light{grid-column:1/-1}
-}
-
-/* מסך קריאה: דף קלף עם מסגרת זהב */
-.crumbs{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--muted);margin:-6px 0 10px}
-.crumbs a{color:var(--muted);text-decoration:none}
-.crumbs b{color:var(--ink);font-weight:600}
-.prayer{background:linear-gradient(180deg,#fffcf3,#f8efda);border:1px solid #dcc790;border-radius:22px;padding:22px 20px 26px;
-  box-shadow:0 18px 40px -20px rgba(10,26,56,.45),inset 0 0 0 6px #fffcf3,inset 0 0 0 7px rgba(199,156,72,.45),inset 0 0 0 10px #fffcf3,inset 0 0 0 11px rgba(199,156,72,.2)}
-.prayer h3{display:table;margin:22px auto 12px!important;padding:5px 22px!important;border:1px solid #dcc790!important;border-radius:999px;background:linear-gradient(180deg,#fbefd0,#f1dfb0);color:#7a5a1e!important;font-family:"Frank Ruhl Libre",serif!important;font-size:calc(var(--fs)*.72)!important;box-shadow:0 4px 10px -6px rgba(10,26,56,.35)}
-.prayer h3:first-child{margin-top:4px!important}
-.prayer .blk:not(.note){text-align:center}
-.prayer .blk:not(.note):not(:last-child)::after{content:"";display:block;width:120px;height:8px;margin:12px auto 0;opacity:.7;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8'%3E%3Cpath d='M0 4h50M70 4h50' stroke='%23c79c48' stroke-width='1'/%3E%3Cpath d='M60 0l4 4-4 4-4-4z' fill='%23c79c48'/%3E%3C/svg%3E") no-repeat center/contain}
-.prayer .blk.tl{text-align:center}
-body.dark .prayer{background:linear-gradient(180deg,#fffaf0,#f4e8cc);color:#0d2a52}
-body.dark .prayer .blk.note{color:#5d5442}
-body.hc .prayer{background:#000;border:2px solid #ff0;box-shadow:none}
-body.hc .prayer .blk::after{display:none}
-
-/* נגן: פס כחול עם כפתור זהב עגול */
-.player{background:linear-gradient(180deg,#14305c,#0b2045)!important;border-top:1px solid #c79c48!important;box-shadow:0 -10px 30px -10px rgba(5,14,32,.55)!important}
-.player .pbtn{background:transparent;border:1px solid rgba(243,220,156,.45);color:#f3dc9c}
-.player .pbtn.play{flex:none;width:auto;padding:0 26px;border-radius:999px;background:var(--gold-foil)!important;color:#0c2347!important;border:0;font-weight:800;box-shadow:0 0 0 3px rgba(243,220,156,.25),0 8px 18px -6px rgba(0,0,0,.6)!important}
-.player .in{justify-content:center}
-.player .pstat{color:#e9dcb8}
-.pvol{display:none;align-items:center;gap:8px;color:#f3dc9c}
-.pvol input{accent-color:#c79c48;width:140px}
-body.hc .player{background:#000!important;border-color:#ff0!important} body.hc .player .pbtn{color:#ff0;border-color:#ff0} body.hc .player .pbtn.play{background:#ff0!important;color:#000!important}
-
-/* ===================== מחשב: ניווט עליון ולוח צד ===================== */
-#topnav,#dpanel{display:none}
-@media (min-width:960px) and (hover:hover) and (pointer:fine){
-  html:not(.touch) #side{display:none!important}
-  html:not(.touch) #topnav{display:flex;align-items:center;gap:24px;position:sticky;top:0;z-index:25;height:64px;padding:0 32px;
-    background:rgba(250,244,230,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #dcc790;box-shadow:0 6px 18px -12px rgba(10,26,56,.35)}
-  html:not(.touch) body.dark #topnav{background:rgba(10,24,50,.9);border-color:rgba(199,156,72,.5)}
-  .tbrand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0d2a52;font-family:"Frank Ruhl Libre",serif;font-size:26px}
-  body.dark .tbrand{color:#f3dc9c}
-  .tlinks{display:flex;gap:6px;margin-inline-start:auto;margin-inline-end:auto}
-  .tlinks a{padding:8px 22px;border-radius:12px;text-decoration:none;color:var(--ink);font-family:"Frank Ruhl Libre",serif;font-size:19px;font-weight:600;transition:background .2s}
-  .tlinks a:hover{background:rgba(199,156,72,.15)}
-  .tlinks a.on{background:linear-gradient(180deg,#183a6e,#0c2347);color:#f3dc9c}
-  body.dark .tlinks a.on{background:transparent;color:#f3dc9c;box-shadow:inset 0 -3px 0 #c79c48;border-radius:0}
-  html:not(.touch) .shell{display:grid!important;grid-template-columns:minmax(0,1fr) 300px!important;gap:28px;max-width:1280px;margin:0 auto;padding:0 28px}
-  html:not(.touch) .shell>main.wrap{max-width:none!important;padding:28px 0 170px!important}
-  html:not(.touch) #dpanel{display:block;position:sticky;top:84px;align-self:start;margin-top:28px;max-height:calc(100vh - 190px);overflow:auto}
-  html:not(.touch) .player{right:0!important}
-  html:not(.touch) .pvol{display:flex}
-  html:not(.touch) .askbar{left:calc(50% - 360px)!important;right:auto;width:720px}
-  header.top h1{font-size:64px}
-}
-.pacc{width:100%;display:flex;justify-content:center;align-items:center;gap:8px;padding:12px;border-radius:999px;border:1px solid #c79c48;background:var(--gold-foil);color:#0c2347;font:inherit;font-weight:800;font-size:18px;cursor:pointer;margin-bottom:14px;box-shadow:0 6px 14px -8px rgba(10,26,56,.5)}
-.pbox{background:rgba(255,252,243,.92);border:1px solid #dcc790;border-radius:18px;padding:14px 16px;margin-bottom:14px;box-shadow:0 10px 24px -16px rgba(10,26,56,.4)}
-body.dark .pbox{background:rgba(12,28,58,.92);border-color:rgba(199,156,72,.5);color:#f2ead6}
-.pbox h3{margin:0 0 10px;font-family:"Frank Ruhl Libre",serif;font-size:18px;color:var(--ink);display:flex;gap:8px;align-items:center}
-body.dark .pbox h3{color:#f3dc9c}
-.plabel{font-size:14px;color:var(--muted);margin:4px 0 6px}
-.psz{display:flex;gap:6px;margin-bottom:10px}
-.psz button{flex:1;height:40px;border-radius:10px;border:1px solid #dcc790;background:#fffdf7;color:#0d2a52;font-family:"Frank Ruhl Libre",serif;font-weight:700;cursor:pointer}
-.psz .small{font-size:15px}.psz .mid{font-size:19px}.psz .big{font-size:24px}
-.psz button.on{background:var(--gold-foil);border-color:#c79c48}
-.prow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;font-size:16px}
-.tgl{appearance:none;-webkit-appearance:none;width:44px;height:24px;border-radius:999px;background:#d9cfb8;position:relative;cursor:pointer;transition:background .2s}
-.tgl::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:inset-inline-start .2s}
-.tgl:checked{background:#0d2a52}.tgl:checked::after{inset-inline-start:23px}
-.psel{width:100%;padding:8px 10px;border-radius:10px;border:1px solid #dcc790;background:#fffdf7;color:#0d2a52;font:inherit}
-.pz{display:grid;grid-template-columns:1fr auto;gap:6px 10px;margin:0;font-size:15px}
-.pz dt{color:var(--ink)} .pz dd{margin:0;font-variant-numeric:tabular-nums;font-weight:700;color:#7a5a1e}
-body.dark .pz dt{color:#e9dcb8} body.dark .pz dd{color:#f3dc9c}
-.devcredit{right:auto!important;left:10px!important;top:calc(30px + env(safe-area-inset-top))!important}
-body.ltr .devcredit{left:10px!important;right:auto!important}
-@media (min-width:960px) and (hover:hover) and (pointer:fine){
-  html:not(.touch) .tbrand{margin-inline-start:clamp(24px,9vw,170px);white-space:nowrap;font-size:24px}
-  html:not(.touch) .tlinks{margin-inline-start:auto;margin-inline-end:clamp(120px,12vw,220px)}
-  html:not(.touch) .bsd{top:72px}
-  html:not(.touch) .devcredit{top:94px!important}
-}
-.devcredit{top:calc(3px + env(safe-area-inset-top))!important;left:56px!important;right:auto!important}
-body.ltr .devcredit{left:56px!important}
-@media (min-width:960px) and (hover:hover) and (pointer:fine){ html:not(.touch) .devcredit{top:67px!important} }
-.chbanner{margin:6px 0 18px;padding:18px 18px 16px;border-radius:24px;background:linear-gradient(180deg,#183a6e,#0c2347);color:#fff8e6;border:2px solid #c79c48;
-  box-shadow:0 18px 36px -16px rgba(10,26,56,.6),inset 0 0 0 4px #0c2347,inset 0 0 0 5px rgba(243,220,156,.5);position:relative;overflow:hidden;animation:tileIn .5s both}
-.chbanner::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 0%,rgba(255,214,110,.28),transparent 70%);pointer-events:none}
+/* ===================== באנר חנוכה ===================== */
+.chbanner{--mx:50%;--my:0%;margin:8px 0 18px;padding:20px 18px 16px;border-radius:var(--r-lg);position:relative;overflow:hidden;color:#fff;border:1px solid rgba(255,255,255,.16);animation:popIn .5s backwards;
+  background:radial-gradient(420px circle at var(--mx) var(--my),rgba(233,196,106,.30),transparent 60%),linear-gradient(140deg,#0e1c55,#2748c8 70%,#5f7df5);
+  box-shadow:0 26px 50px -22px rgba(30,58,158,.75),inset 0 1px 0 rgba(255,255,255,.22)}
 .chtop{display:flex;align-items:center;gap:14px;position:relative}
-.chic{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,rgba(255,241,194,.3),rgba(255,255,255,.05));box-shadow:inset 0 0 0 1.5px rgba(243,220,156,.8)}
-.chic svg{width:50px;height:50px}
-.chbanner h2{margin:0;font-family:"Frank Ruhl Libre",serif;font-size:30px;font-weight:900;background:var(--gold-foil);-webkit-background-clip:text;background-clip:text;color:transparent}
-.chn{margin:4px 0 0;font-size:18px;color:#efe3c4}.chn b{color:#f3dc9c}
-.chflames{display:flex;justify-content:center;gap:9px;margin:14px 0 6px;direction:rtl}
-.chflames span{width:12px;height:30px;border-radius:3px;background:linear-gradient(180deg,#e9dcb8,#b8a27a);position:relative;opacity:.35}
+.chic{flex:none;width:62px;height:62px;border-radius:20px;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+.chic svg{width:46px;height:46px}
+.chbanner h2{margin:0;font-size:26px;font-weight:800;letter-spacing:-.3px;background:linear-gradient(120deg,#fff,#ffe9a8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.chn{margin:4px 0 0;font-size:16px;color:rgba(255,255,255,.82)}.chn b{color:#ffe9a8}
+.chflames{display:flex;justify-content:center;gap:9px;margin:20px 0 6px;direction:rtl}
+.chflames span{width:11px;height:30px;border-radius:4px;background:linear-gradient(180deg,#fff,#c9d4ff);position:relative;opacity:.3}
 .chflames span.on{opacity:1}
-.chflames span.on::before{content:"";position:absolute;left:50%;top:-14px;width:10px;height:14px;margin-left:-5px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 70%,#fffbe0,#ffd25a 45%,#ff7a1a);box-shadow:0 0 12px 4px rgba(255,200,90,.55);animation:flick 1.6s ease-in-out infinite alternate}
+.chflames span.on::before{content:"";position:absolute;left:50%;top:-14px;width:10px;height:14px;margin-left:-5px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 70%,#fffbe0,#ffd25a 45%,#ff7a1a);box-shadow:0 0 14px 5px rgba(255,200,90,.55);animation:flick .5s ease-in-out infinite alternate;transform-origin:50% 100%}
 .chflames span.shamash{height:40px;margin-inline-start:6px;margin-top:-10px}
 @keyframes flick{0%{transform:scale(1) rotate(-2deg)}100%{transform:scale(1.12,1.2) rotate(2deg)}}
-.chbt{margin:14px 0 6px;font-family:"Frank Ruhl Libre",serif;font-size:18px;color:#f3dc9c;text-align:center;letter-spacing:1px}
-.chb{margin:0 0 8px;padding:10px 12px;border-radius:14px;background:rgba(255,248,230,.08);box-shadow:inset 0 0 0 1px rgba(243,220,156,.35);font-family:"Frank Ruhl Libre",serif;font-size:calc(var(--fs)*.95);line-height:1.8;text-align:center}
-.chsmall{margin:6px 0 0;font-size:15px;color:#e9dcb8;text-align:center}
-.chgo{margin-top:12px;background:var(--gold-foil)!important;color:#0c2347!important;font-weight:800}
-body.hc .chbanner{background:#000;border-color:#ff0;color:#ff0;box-shadow:none} body.hc .chbanner h2{color:#ff0;background:none}
-@media (prefers-reduced-motion:reduce){.chflames span.on::before{animation:none}}
+.chbt{margin:14px 0 6px;font-size:13px;font-weight:700;color:#ffe9a8;text-align:center;letter-spacing:1.5px}
+.chb{margin:0 0 8px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);font-size:calc(var(--fs)*.95);line-height:1.8;text-align:center}
+.chsmall{margin:6px 0 0;font-size:14px;color:rgba(255,255,255,.75);text-align:center}
 .chbtns{display:flex;gap:10px;margin-top:12px}
-.chbtns .ok{margin-top:0;flex:1;font-size:17px}
-.chshare{background:transparent!important;color:#f3dc9c!important;border:1.5px solid #c79c48!important;box-shadow:none!important;font-weight:700}
+.chbtns .ok{margin-top:0;flex:1;font-size:16px}
+.chgo{background:linear-gradient(135deg,#ffe9a8,#e9c46a)!important;color:#14286e!important;box-shadow:0 12px 24px -10px rgba(233,196,106,.7)!important}
+.chshare{background:rgba(255,255,255,.10)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important;box-shadow:none!important}
 .chsharebox{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
 .chsharebox[hidden]{display:none}
-.chsharebox .sh{padding:9px 16px;border-radius:999px;font:inherit;font-size:16px;font-weight:700;text-decoration:none;color:#fff;border:0;cursor:pointer}
-.sh.wa{background:#1fa855}.sh.tg{background:#2a9ed8}.sh.fb{background:#1877f2}.sh.ml{background:#6b6150}.sh.cp{background:var(--gold-foil);color:#0c2347}
+.chsharebox .sh{padding:9px 16px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none;color:#fff;border:0;cursor:pointer;transition:transform .3s var(--spring)}
+.chsharebox .sh:hover{transform:translateY(-2px)}
+.sh.wa{background:#1fa855}.sh.tg{background:#2a9ed8}.sh.fb{background:#1877f2}.sh.ml{background:#5b6785}.sh.cp{background:#ffe9a8;color:#14286e}
 @media (max-width:420px){.chbtns{flex-direction:column}}
-/* כתב בסגנון תנ״כי – Taamey Frank (Culmus, GPL + font exception) */
-.prayer,.prayer .blk,.chb,.vn{font-family:"Taamey Frank","Frank Ruhl Libre",serif!important}
-.prayer .blk:not(.note){font-size:calc(var(--fs)*1.08);line-height:1.9}
-header.top h1,.reader-head h1,h2.grp,.prayer h3,.tile .t,.ribbon b,.chbanner h2,.chbt,figure.rebbe figcaption,.tbrand,.datepill,.tagline{font-family:"Taamey Frank","Frank Ruhl Libre",serif!important}
-.tile .t small{font-family:"Noto Serif Hebrew",serif!important}
-.prayer .blk.tl,.prayer .blk.tl .heb{font-family:"Noto Serif Hebrew",Georgia,serif!important}
-.prayer .blk.tl .heb{font-family:"Taamey Frank","Frank Ruhl Libre",serif!important}
+
+/* ===================== ניווט עליון ולוח צד (מחשב) ===================== */
+#topnav,#dpanel{display:none}
+.pacc{width:100%;display:flex;justify-content:center;align-items:center;gap:8px;padding:12px;border-radius:999px;font-size:16px;margin-bottom:14px}
+.pbox{--mx:50%;--my:50%;position:relative;overflow:hidden;border-radius:var(--r);padding:16px;margin-bottom:14px;transition:box-shadow .35s,transform .35s var(--ease)}
+.pbox::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx) var(--my),var(--tint),transparent 65%)}
+.pbox:hover{box-shadow:var(--sh2)}
+.pbox:hover::before{opacity:1}
+.pbox>*{position:relative}
+.pbox h3{margin:0 0 12px;font-size:15px;font-weight:700;color:var(--ink);display:flex;gap:8px;align-items:center}
+.plabel{font-size:13px;color:var(--muted);margin:4px 0 6px}
+.psz{display:flex;gap:4px;margin-bottom:10px;padding:4px;border-radius:14px;background:var(--tint)}
+.psz button{flex:1;height:38px;border-radius:10px;border:0;background:transparent;color:var(--ink);font-weight:700;cursor:pointer;transition:background-color .25s,box-shadow .25s,transform .25s var(--spring)}
+.psz .small{font-size:14px}.psz .mid{font-size:18px}.psz .big{font-size:22px;width:auto;display:block;padding:0;margin:0;border:0}
+.psz button:hover{transform:translateY(-1px)}
+.psz button.on{background:var(--card);box-shadow:var(--sh1);color:var(--navy)}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;font-size:15px}
+.pz{display:grid;grid-template-columns:1fr auto;gap:0 10px;margin:0;font-size:14.5px}
+.pz dt,.pz dd{padding:7px 0;border-bottom:1px dashed var(--line)}
+.pz dt{color:var(--muted)} .pz dd{margin:0;font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+.pz dt:last-of-type,.pz dd:last-of-type{border-bottom:0}
+@media (min-width:960px) and (hover:hover) and (pointer:fine){
+  html:not(.touch) #topnav{display:flex;align-items:center;gap:18px;position:sticky;top:10px;z-index:25;height:60px;max-width:1240px;margin:10px auto 0;padding:0 10px 0 18px;border-radius:999px;width:calc(100% - 40px);
+    background:var(--glass);border:1px solid var(--glass-brd);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);box-shadow:var(--sh1),inset 0 1px 0 rgba(255,255,255,.35);transition:box-shadow .4s,background-color .4s,height .4s var(--ease)}
+  html:not(.touch) body.scrolled #topnav{box-shadow:var(--sh2);background:var(--glass2);height:54px}
+  .tbrand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:17px;white-space:nowrap;letter-spacing:-.2px}
+  .tbrand svg{transition:transform .5s var(--spring)}
+  .tbrand:hover svg{transform:rotate(-8deg) scale(1.1)}
+  .tlinks{display:flex;gap:2px;margin-inline:auto;padding:4px;border-radius:999px;background:var(--tint)}
+  .tlinks a{position:relative;padding:8px 20px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:15px;font-weight:600;transition:background-color .3s,color .3s,box-shadow .3s}
+  .tlinks a:hover{color:var(--ink)}
+  .tlinks a.on{background:var(--card);color:var(--navy);box-shadow:var(--sh1)}
+  .tact{display:flex;align-items:center;gap:4px}
+  html:not(.touch) header.top .hdup{display:none}
+  html:not(.touch) .shell{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;max-width:1240px;margin:0 auto;padding:0 20px}
+  html:not(.touch) .shell>main.wrap{max-width:none;width:100%;padding:18px 0 170px}
+  html:not(.touch) #dpanel{display:block;position:sticky;top:92px;align-self:start;margin-top:44px;max-height:calc(100vh - 210px);overflow:auto;padding:2px}
+  html:not(.touch) .tabbar{display:none}
+  html:not(.touch) .pvol{display:flex}
+  html:not(.touch) .askbar{bottom:24px}
+  html:not(.touch) .bsd{top:84px}
+  html:not(.touch) .devcredit{top:79px}
+  .prayer{padding:34px 40px 38px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
+}
+.tact{display:none}
+@media (min-width:960px) and (hover:hover) and (pointer:fine){ html:not(.touch) .tact{display:flex} }
+/* טאבלט ומכשירי מגע – מבנה של טלפון */
+@media (min-width:600px){ main.wrap{max-width:780px} }
+html.touch .shell{display:block}
+html.touch #topnav,html.touch #dpanel{display:none}
+
+/* ===================== מעבר ערכת צבעים ===================== */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+/* ===================== ניגודיות גבוהה ===================== */
+body.hc::before,body.hc #glow,body.hc .skyline,body.hc #sprog{display:none}
+body.hc .card,body.hc .tile,body.hc .tile.pri,body.hc .acard,body.hc .pbox,body.hc .sbox,body.hc .askbar,body.hc .amsg,body.hc .datepill,body.hc .tform,body.hc .prayer,body.hc .lmenu,body.hc .player,body.hc .tabbar,body.hc #topnav,body.hc dialog,body.hc .chbanner,body.hc .hact,body.hc .iconbtn,body.hc .tbtn,body.hc .gbtn,body.hc .pbtn,body.hc .big,body.hc .sbanner,body.hc .wd b,body.hc .ribbon b,body.hc .tlinks,body.hc .psz{
+  background:#000!important;color:#ffef3a!important;border:2px solid #ffef3a!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.hc .tile::before,body.hc .tile::after,body.hc .acard::before,body.hc .pbox::before{display:none}
+body.hc header.top h1,body.hc .chbanner h2{background:none;-webkit-text-fill-color:#ffef3a;color:#ffef3a}
+body.hc .tile .t small,body.hc .tile .chev,body.hc .chn,body.hc .chsmall{color:#ffef3a!important;background:none}
+body.hc .tile .ic{background:#000;border-color:#ffef3a}
+body.hc .ok,body.hc .pbtn.play,body.hc .sbox button,body.hc .pacc,body.hc .askbar button,body.hc .wd.today b,body.hc .tabbar button.on,body.hc .tlinks a.on,body.hc .psz button.on{background:#ffef3a!important;color:#000!important}
+body.hc .tabbar button,body.hc .tlinks a{color:#ffef3a}
+body.hc .blk.cur{background:var(--hl);border-color:var(--hl-border);box-shadow:none}
+body.hc .prayer h3{color:#00e5ff;background:#000;border-color:#00e5ff}
+body.hc figure.rebbe .ring{background:#fff;box-shadow:none;animation:none}
+body.hc figure.rebbe .ring::before{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .tile:hover,.tile.pri,.tile.pri:hover{transform:none}
+}
 </style>
 </head>
 <body>
@@ -697,6 +548,7 @@ header.top h1,.reader-head h1,h2.grp,.prayer h3,.tile .t,.ribbon b,.chbanner h2,
 <header id="topnav" aria-label="ניווט עליון">
   <a class="tbrand" href="#" onclick="go('');return false"><svg viewBox="0 0 40 28" width="38" height="27" aria-hidden="true"><path d="M20 6C14 2 7 2 2 4v20c5-2 12-2 18 2 6-4 13-4 18-2V4c-5-2-12-2-18 2z" fill="none" stroke="#c79c48" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 6v20" stroke="#c79c48" stroke-width="2"/></svg><b>סידור חב״ד – תהילת השם</b></a>
   <nav class="tlinks"><a href="#siddur" data-t="siddur">סידור</a><a href="#teh" data-t="teh">תהילים</a><a href="#" data-t="" onclick="go('');return false">היום</a><a href="#ask" data-t="ask">שאל</a><a href="#about" data-t="about">אודות</a></nav>
+  <div class="tact"><button class="iconbtn themebtn" aria-label="מעבר למסך כהה" onclick="toggleTheme()"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></button><button class="iconbtn langbtn" aria-label="בחירת שפה" aria-haspopup="menu" aria-expanded="false" onclick="openLang(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 2.6 4 5.6 4 9s-1.2 6.4-4 9c-2.8-2.6-4-5.6-4-9s1.2-6.4 4-9z"/></svg><b class="nolang langcode" dir="ltr">HE</b><svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button><button class="iconbtn" aria-label="הגדרות הקראה ונגישות" onclick="openSet()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></button></div>
 </header>
 <div class="shell">
 <nav id="side" aria-label="תפריט הסידור"></nav>
@@ -704,24 +556,26 @@ header.top h1,.reader-head h1,h2.grp,.prayer h3,.tile .t,.ribbon b,.chbanner h2,
 <aside id="dpanel" aria-label="נגישות וזמני היום"></aside>
 </div>
 <div class="skyline" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+<div id="sprog" aria-hidden="true"></div>
 
 <div class="player" id="player" role="region" aria-label="נגן הקראה">
   <div class="in">
-    <button class="pbtn" id="bPrev" aria-label="פסקה קודמת">⏭</button>
+    <button class="pbtn" id="bPrev" aria-label="פסקה קודמת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 5.5l9 6.5-9 6.5z" fill="currentColor"/><path d="M18 5.5v13"/></svg></button>
     <button class="pbtn play" id="bPlay" aria-label="הקרא">▶ הקרא</button>
-    <button class="pbtn" id="bNext" aria-label="פסקה הבאה">⏮</button>
-    <button class="pbtn" id="bSet" aria-label="הגדרות הקראה ותצוגה">⚙︎</button>
+    <button class="pbtn" id="bNext" aria-label="פסקה הבאה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 5.5l-9 6.5 9 6.5z" fill="currentColor"/><path d="M6 5.5v13"/></svg></button>
+    <button class="pbtn" id="bSet" aria-label="הגדרות הקראה ותצוגה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></button>
     <label class="pvol"><span aria-hidden="true">🔊</span><span class="sr">עוצמת קול</span><input type="range" id="sVol" min="0.2" max="1" step="0.05"></label>
   </div>
   <div class="pstat" id="pstat" aria-hidden="true"></div>
 </div>
 
 <nav class="tabbar" id="tabbar" aria-label="ניווט ראשי">
-  <button data-t="siddur" onclick="go('siddur')"><span class="ti" aria-hidden="true">📚</span>סידור</button>
-  <button data-t="teh" onclick="go('teh')"><span class="ti" aria-hidden="true">📖</span>תהילים</button>
-  <button data-t="" onclick="go('')"><span class="ti" aria-hidden="true">🔥</span>היום</button>
-  <button data-t="ask" onclick="go('ask')"><span class="ti" aria-hidden="true">💬</span>שאל</button>
-  <button data-t="about" onclick="go('about')"><span class="ti" aria-hidden="true">ℹ️</span>אודות</button>
+  <button data-t="siddur" onclick="go('siddur')"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7c-2-1.6-5-2-8-1.5v12c3-.5 6-.1 8 1.5 2-1.6 5-2 8-1.5v-12c-3-.5-6-.1-8 1.5z"/><path d="M12 7v12"/></svg></span>סידור</button>
+  <button data-t="teh" onclick="go('teh')"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4h10a1 1 0 0 1 1 1v15H7.5A2.5 2.5 0 0 1 5 17.5V6a2 2 0 0 1 2-2z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H18"/><path d="M10 4v6l2-1.6 2 1.6V4"/></svg></span>תהילים</button>
+  <button data-t="" onclick="go('')"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></span>היום</button>
+  <button data-t="ask" onclick="go('ask')"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.3-4.2A8 8 0 1 1 20 11.5z"/><path d="M9 10.5h6M9 13.5h3.5"/></svg></span>שאל</button>
+  <button data-t="about" onclick="go('about')"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.7" r=".7" fill="currentColor"/></svg></span>אודות</button>
 </nav>
 
 <dialog id="dlg" aria-labelledby="dlgT">
@@ -752,6 +606,10 @@ header.top h1,.reader-head h1,h2.grp,.prayer h3,.tile .t,.ribbon b,.chbanner h2,
     <div class="field">
       <label for="sFs">גודל אותיות התפילה: <span id="fsV"></span></label>
       <input type="range" id="sFs" min="18" max="90" step="2">
+    </div>
+    <div class="field">
+      <label for="sPFont">גופן התפילה</label>
+      <select id="sPFont"><option value="tanakh">כתב תנ״כי קלאסי</option><option value="sans">כתב מודרני נקי</option></select>
     </div>
     <label class="sw"><input type="checkbox" id="sVoiceMode"> מצב קולי לליקויי ראייה</label>
     <div class="field" style="margin-top:0"><small>מכריז בקול על כל מסך, מתחיל להקריא אוטומטית כשנכנסים לתפילה, והחלקה ימינה/שמאלה על הטקסט עוברת פסקה. משתמשי VoiceOver יכולים להשאיר כבוי ולהשתמש בכפתורי הנגן.</small></div>
@@ -1485,6 +1343,9 @@ const TR={
 'מתוך':['of','de','sur','из'],
 'בחר תפילה כדי להתחיל':['Choose a prayer to begin','Elige una oración para empezar','Choisissez une prière pour commencer','Выберите молитву'],
 'הגדרות הקראה ותצוגה':['Reading and display settings','Ajustes de lectura y pantalla','Réglages de lecture et d’affichage','Настройки чтения и экрана'],
+'גופן התפילה':['Prayer font','Fuente de la oración','Police de la prière','Шрифт молитвы'],
+'כתב תנ״כי קלאסי':['Classic biblical script','Escritura bíblica clásica','Écriture biblique classique','Классический библейский шрифт'],
+'כתב מודרני נקי':['Clean modern script','Escritura moderna','Écriture moderne','Современный шрифт'],
 'הגדרות הקראה ונגישות':['Reading and accessibility settings','Ajustes de lectura y accesibilidad','Réglages de lecture et d’accessibilité','Настройки чтения и доступности'],
 'הקטנת טקסט':['Smaller text','Texto más pequeño','Texte plus petit','Уменьшить текст'],
 'הגדלת טקסט':['Larger text','Texto más grande','Texte plus grand','Увеличить текст'],
@@ -1784,7 +1645,7 @@ function applyCfg(){
   const dark = cfg.theme==='dark' || (cfg.theme==='auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
   document.body.classList.toggle('dark', dark && !cfg.hc);
   let m=document.querySelector('meta[name=theme-color]'); if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m);}
-  m.content = cfg.hc? '#000000' : dark? '#0c1a36' : '#e9dfc8';
+  m.content = cfg.hc? '#000000' : dark? '#0a0f22' : '#eef1fa';
 }
 
 /* ===================== דיבור ===================== */
@@ -2049,7 +1910,8 @@ function dailyRange(){
   return heb(r[0])+' – '+heb(r[1]);
 }
 function homeHeader(title){
-  return `<header class="top"><h1 id="h1" tabindex="-1">${title}</h1><span style="display:flex;gap:6px;flex-wrap:wrap">${tszBtns()}<button class="iconbtn" id="themeBtn" aria-label="${document.body.classList.contains('dark')?'מעבר למסך בהיר':'מעבר למסך כהה'}" onclick="toggleTheme()">${document.body.classList.contains('dark')?'☀️':'🌙'}</button><button class="iconbtn langbtn" aria-label="בחירת שפה" onclick="openSet('lang')">🌐</button><button class="iconbtn" aria-label="הגדרות הקראה ונגישות" onclick="openSet()">⚙︎</button></span></header>`;
+  const d=document.body.classList.contains('dark');
+  return `<header class="top"><h1 id="h1" tabindex="-1">${title}</h1><span class="hact">${tszBtns()}<button class="iconbtn themebtn hdup" id="themeBtn" aria-label="${d?'מעבר למסך בהיר':'מעבר למסך כהה'}" onclick="toggleTheme()"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></button><button class="iconbtn langbtn hdup" aria-label="בחירת שפה" aria-haspopup="menu" aria-expanded="false" onclick="openLang(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 2.6 4 5.6 4 9s-1.2 6.4-4 9c-2.8-2.6-4-5.6-4-9s1.2-6.4 4-9z"/></svg><b class="nolang langcode" dir="ltr">${LANG.toUpperCase()}</b><svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button><button class="iconbtn hdup" aria-label="הגדרות הקראה ונגישות" onclick="openSet()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></button></span></header>`;
 }
 let lastMenu='';
 function setTab(t){ document.querySelectorAll('#tabbar [data-t]').forEach(b=>{ const on=b.dataset.t===t; b.classList.toggle('on',on); if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); }); }
@@ -2362,9 +2224,13 @@ function zoomText(d){
   saveCfg(); applyCfg(); document.getElementById('live').textContent=msg;
 }
 function toggleTheme(){
-  cfg.theme = document.body.classList.contains('dark')? 'light' : 'dark'; saveCfg(); applyCfg();
-  const b=document.getElementById('themeBtn'); if(b){ const d=document.body.classList.contains('dark'); b.textContent=d?'☀️':'🌙'; b.setAttribute('aria-label',d?'מעבר למסך בהיר':'מעבר למסך כהה'); }
-  document.getElementById('live').textContent = document.body.classList.contains('dark')? 'מסך כהה' : 'מסך בהיר';
+  const run=()=>{ cfg.theme = document.body.classList.contains('dark')? 'light' : 'dark'; saveCfg(); applyCfg();
+    const d=document.body.classList.contains('dark'); document.querySelectorAll('.themebtn').forEach(b=>b.setAttribute('aria-label',d?'מעבר למסך בהיר':'מעבר למסך כהה'));
+    document.getElementById('live').textContent = d? 'מסך כהה' : 'מסך בהיר'; };
+  const p=window.__pt; let calm=false; try{calm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+  if(!document.startViewTransition||!p||calm){ run(); return; }
+  const r=Math.hypot(Math.max(p.x,innerWidth-p.x),Math.max(p.y,innerHeight-p.y));
+  try{ document.startViewTransition(run).ready.then(()=>{ document.documentElement.animate({clipPath:[`circle(0px at ${p.x}px ${p.y}px)`,`circle(${r}px at ${p.x}px ${p.y}px)`]},{duration:650,easing:'cubic-bezier(.2,.8,.2,1)',pseudoElement:'::view-transition-new(root)'}); }).catch(()=>{}); }catch(e){ run(); }
 }
 function toggleVoiceMode(){
   cfg.voiceMode=!cfg.voiceMode; saveCfg();
@@ -2674,8 +2540,6 @@ function renderPanel(){
    <div class="plabel">גודל טקסט</div>
    <div class="psz" role="group" aria-label="גודל טקסט">${sz.map(([v,t,c])=>`<button class="${c}${Math.abs(ui-v)<.08?' on':''}" onclick="setUi(${v})" aria-label="גודל טקסט ${Math.round(v*100)}%">${t}</button>`).join('')}</div>
    <label class="prow"><span><span aria-hidden="true">◐</span> ניגודיות גבוהה</span><input type="checkbox" class="tgl" ${cfg.hc?'checked':''} onchange="cfg.hc=this.checked;saveCfg();applyCfg();renderPanel()"></label>
-   <label class="prow"><span><span aria-hidden="true">🌐</span> שפה</span></label>
-   <select class="psel nolang" onchange="setLang(this.value)" aria-label="שפה">${Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${k===LANG?'selected':''}>${v.name}</option>`).join('')}</select>
   </section>
   <section class="pbox"><h3><span aria-hidden="true">☀︎</span> זמני היום ב${esc(z.loc.name)}</h3>
    <dl class="pz">
@@ -2841,6 +2705,77 @@ applyPendingQ();
  if(M){ document.title=M[0]; const d=document.querySelector('meta[name=description]'); if(d) d.content=M[1]; const c=document.querySelector('link[rel=canonical]'); if(c) c.href='https://siddurchabad.co.il/?lang='+LANG; } })();
 fetch('site.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if(!j) return; SITE={...SITE,...j,about:{...SITE.about,...(j.about||{})},photo:{...SITE.photo,...(j.photo||{})}}; applySite(); route(); gcCount(); }).catch(()=>{});
 try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ if(cfg.theme==='auto') applyCfg(); }); }catch(e){}
+</script>
+<script>
+/* ===================== שכבת חוויית משתמש: עכבר, גלילה, שפה ===================== */
+(function(){
+  var root=document.documentElement, body=document.body, calm=false;
+  try{ calm=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  var glow=document.getElementById('glow'), sprog=document.getElementById('sprog'), sky=document.querySelector('.skyline'), app=document.getElementById('app');
+  window.__pt=null;
+  /* הילה שעוקבת אחרי העכבר + זרקור והטיה בכרטיסים */
+  var raf=0, last=null;
+  document.addEventListener('pointermove',function(e){ last=e; window.__pt={x:e.clientX,y:e.clientY}; if(raf) return;
+    raf=requestAnimationFrame(function(){ raf=0; var e=last; if(!e||e.pointerType==='touch') return;
+      if(glow){ body.classList.add('hasptr'); glow.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0)'; }
+      var t=e.target&&e.target.closest&&e.target.closest('.tile,.acard,.pbox,.chbanner'); if(!t) return;
+      var r=t.getBoundingClientRect(); if(!r.width) return; var px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
+      t.style.setProperty('--mx',(px*100).toFixed(1)+'%'); t.style.setProperty('--my',(py*100).toFixed(1)+'%');
+      if(!calm&&t.classList.contains('pri')){ t.style.setProperty('--ry',((px-.5)*7).toFixed(2)+'deg'); t.style.setProperty('--rx',((.5-py)*7).toFixed(2)+'deg'); }
+    }); },{passive:true});
+  document.addEventListener('pointerdown',function(e){ window.__pt={x:e.clientX,y:e.clientY}; },{passive:true,capture:true});
+  document.addEventListener('pointerout',function(e){ var t=e.target&&e.target.closest&&e.target.closest('.tile.pri'); if(t&&!t.contains(e.relatedTarget)){ t.style.removeProperty('--rx'); t.style.removeProperty('--ry'); } },{passive:true});
+  /* אדווה בלחיצה */
+  if(!calm) document.addEventListener('pointerdown',function(e){
+    var t=e.target&&e.target.closest&&e.target.closest('.ok,.pbtn,.tile,.acard,.iconbtn,.tbtn,.gbtn,.big,.tabbar button,.achip,.sbox button,.tlinks a,.psz button,.lmenu button,.pacc');
+    if(!t) return; var r=t.getBoundingClientRect(); if(!r.width) return;
+    var s=document.createElement('span'); s.className='rip'; s.style.left=((e.clientX-r.left)/r.width*100)+'%'; s.style.top=((e.clientY-r.top)/r.height*100)+'%';
+    t.appendChild(s); setTimeout(function(){ s.remove(); },650);
+  },{passive:true});
+  /* גלילה: פס התקדמות, כותרת מתכווצת ופרלקסה */
+  var sr=0;
+  function onScroll(){ if(sr) return; sr=requestAnimationFrame(function(){ sr=0; var y=window.scrollY||0, h=root.scrollHeight-innerHeight;
+    body.classList.toggle('scrolled',y>24);
+    if(sprog) sprog.style.transform='scaleX('+(h>40?Math.min(1,y/h):0)+')';
+    if(sky&&!calm) sky.style.transform='translate3d(0,'+(-y*.06).toFixed(1)+'px,0)';
+  }); }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  /* חשיפה בגלילה לאלמנטים שמתחת לקו המסך */
+  if('IntersectionObserver' in window && !calm && app){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); },{rootMargin:'0px 0px -5% 0px'});
+    var SEL='.tile,.acard,h2.grp,.card,.blk,.zman,section.seo,.foot,.gbtn';
+    var tm=0, scan=function(){ var i=0; app.querySelectorAll(':is('+SEL+'):not(.rv)').forEach(function(el){ var r=el.getBoundingClientRect(); if(r.top<innerHeight*0.96) return;
+      el.classList.add('rv'); el.style.setProperty('--d',((i++%3)*55)+'ms'); io.observe(el); }); };
+    new MutationObserver(function(){ clearTimeout(tm); tm=setTimeout(scan,40); }).observe(app,{childList:true});
+    setTimeout(scan,60);
+  }
+  /* בורר שפה בכפתור אחד */
+  var menu=null, menuBtn=null;
+  function closeLang(){ if(menu){ menu.remove(); menu=null; } if(menuBtn){ menuBtn.setAttribute('aria-expanded','false'); menuBtn=null; } }
+  window.openLang=function(btn){
+    if(menu&&menuBtn===btn){ closeLang(); return; } closeLang();
+    var m=document.createElement('div'); m.className='lmenu nolang'; m.setAttribute('role','menu'); m.setAttribute('aria-label','Language');
+    m.innerHTML=Object.keys(LANGS).map(function(k){ var on=k===LANG; return '<button type="button" role="menuitemradio" aria-checked="'+on+'" class="'+(on?'on':'')+'" data-l="'+k+'"><i>'+k.toUpperCase()+'</i>'+LANGS[k].name+'</button>'; }).join('');
+    document.body.appendChild(m); var r=btn.getBoundingClientRect(), w=m.offsetWidth, hh=m.offsetHeight;
+    m.style.left=Math.min(innerWidth-w-10,Math.max(10,r.left+r.width/2-w/2))+'px';
+    m.style.top=(r.bottom+8+hh>innerHeight? Math.max(10,r.top-hh-8) : r.bottom+8)+'px';
+    menu=m; menuBtn=btn; btn.setAttribute('aria-expanded','true');
+    m.addEventListener('click',function(e){ var b=e.target.closest('[data-l]'); if(!b) return; var l=b.dataset.l; closeLang(); setLang(l); });
+    m.addEventListener('keydown',function(e){ var bs=[].slice.call(m.querySelectorAll('button')), i=bs.indexOf(document.activeElement);
+      if(e.key==='ArrowDown'){ e.preventDefault(); bs[(i+1)%bs.length].focus(); } else if(e.key==='ArrowUp'){ e.preventDefault(); bs[(i-1+bs.length)%bs.length].focus(); }
+      else if(e.key==='Escape'){ var b=menuBtn; closeLang(); if(b) b.focus(); } });
+    (m.querySelector('.on')||m.querySelector('button')).focus();
+  };
+  document.addEventListener('pointerdown',function(e){ if(menu&&!menu.contains(e.target)&&!(menuBtn&&menuBtn.contains(e.target))) closeLang(); });
+  addEventListener('scroll',closeLang,{passive:true}); addEventListener('resize',closeLang);
+  document.querySelectorAll('.langcode').forEach(function(el){ el.textContent=LANG.toUpperCase(); });
+  /* גופן התפילה */
+  function applyPFont(){ body.classList.toggle('pf-sans',cfg.pfont==='sans'); }
+  applyPFont(); var pf=document.getElementById('sPFont');
+  if(pf){ pf.value=cfg.pfont||'tanakh'; pf.onchange=function(){ cfg.pfont=pf.value; saveCfg(); applyPFont(); }; }
+  document.querySelectorAll('.themebtn').forEach(function(b){ b.setAttribute('aria-label',body.classList.contains('dark')?'מעבר למסך בהיר':'מעבר למסך כהה'); });
+})();
+
 </script>
 </body>
 </html>
