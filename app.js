@@ -711,6 +711,24 @@ const TR={
 'מתוך':['of','de','sur','из'],
 'בחר תפילה כדי להתחיל':['Choose a prayer to begin','Elige una oración para empezar','Choisissez une prière pour commencer','Выберите молитву'],
 'הגדרות הקראה ותצוגה':['Reading and display settings','Ajustes de lectura y pantalla','Réglages de lecture et d’affichage','Настройки чтения и экрана'],
+'קורא מסך מובנה':["Built-in screen reader", "Lector de pantalla integrado", "Lecteur d’écran intégré", "Встроенный экранный диктор"],
+'קורא מסך מובנה: פעיל':["Built-in screen reader: on", "Lector de pantalla integrado: activado", "Lecteur d’écran intégré : activé", "Встроенный экранный диктор: включён"],
+'הפעל קורא מסך מובנה':["Turn on the built-in screen reader", "Activar el lector de pantalla integrado", "Activer le lecteur d’écran intégré", "Включить встроенный экранный диктор"],
+'מקריא בקול כל כפתור, כותרת ופסקה – במגע, בעכבר או במקלדת':["Reads every button, heading and paragraph aloud – by touch, mouse or keyboard", "Lee en voz alta cada botón, título y párrafo: con el dedo, el ratón o el teclado", "Lit à voix haute chaque bouton, titre et paragraphe – au toucher, à la souris ou au clavier", "Читает вслух каждую кнопку, заголовок и абзац – касанием, мышью или с клавиатуры"],
+'קורא מסך מובנה – מקריא בקול כל כפתור וכותרת':["Built-in screen reader – reads every button and heading aloud", "Lector de pantalla integrado: lee en voz alta cada botón y título", "Lecteur d’écran intégré – lit à voix haute chaque bouton et titre", "Встроенный экранный диктор – читает вслух каждую кнопку и заголовок"],
+'מופעל גם בקיצור המקשים Alt+Shift+S. מקש Ctrl עוצר את ההקראה. מי שמשתמש ב-VoiceOver, TalkBack או NVDA יכול להשאיר כבוי – האתר מותאם להם.':["Also toggled with Alt+Shift+S. Ctrl stops speech. If you use VoiceOver, TalkBack or NVDA you can leave this off – the site works with them.", "También con Alt+Shift+S. Ctrl detiene la lectura. Si usa VoiceOver, TalkBack o NVDA puede dejarlo desactivado: el sitio es compatible.", "Aussi avec Alt+Maj+S. Ctrl arrête la lecture. Avec VoiceOver, TalkBack ou NVDA, vous pouvez le laisser désactivé : le site est compatible.", "Также включается Alt+Shift+S. Ctrl останавливает чтение. Если вы пользуетесь VoiceOver, TalkBack или NVDA, можно не включать – сайт с ними совместим."],
+'קורא מסך פועל. העבירו את העכבר או האצבע על המסך, או נווטו במקש טאב, וכל כפתור וכותרת יוקראו בקול.':["Screen reader on. Move the mouse or your finger over the screen, or use the Tab key, and every button and heading will be read aloud.", "Lector de pantalla activado. Mueva el ratón o el dedo por la pantalla, o use la tecla Tab, y cada botón y título se leerá en voz alta.", "Lecteur d’écran activé. Déplacez la souris ou le doigt sur l’écran, ou utilisez la touche Tab : chaque bouton et titre sera lu à voix haute.", "Экранный диктор включён. Проведите мышью или пальцем по экрану либо нажимайте Tab – каждая кнопка и заголовок будут прочитаны вслух."],
+'קורא מסך כבוי.':["Screen reader off.", "Lector de pantalla desactivado.", "Lecteur d’écran désactivé.", "Экранный диктор выключен."],
+'דלג לתוכן הראשי':["Skip to main content", "Saltar al contenido principal", "Aller au contenu principal", "Перейти к основному содержимому"],
+'כפתור':["button", "botón", "bouton", "кнопка"],
+'קישור':["link", "enlace", "lien", "ссылка"],
+'כותרת':["heading", "título", "titre", "заголовок"],
+'מסומן':["checked", "marcado", "coché", "отмечено"],
+'לא מסומן':["not checked", "sin marcar", "non coché", "не отмечено"],
+'מחוון':["slider", "control deslizante", "curseur", "ползунок"],
+'שדה טקסט':["text field", "campo de texto", "champ de texte", "текстовое поле"],
+'רשימת בחירה':["list", "lista", "liste", "список"],
+'נבחר':["selected", "seleccionado", "sélectionné", "выбрано"],
 'גופן התפילה':['Prayer font','Fuente de la oración','Police de la prière','Шрифт молитвы'],
 'כתב תנ״כי קלאסי':['Classic biblical script','Escritura bíblica clásica','Écriture biblique classique','Классический библейский шрифт'],
 'כתב מודרני נקי':['Clean modern script','Escritura moderna','Écriture moderne','Современный шрифт'],
@@ -1326,6 +1344,7 @@ function renderHome(){
   let h=homeHeader(esc(SITE.homeTitle||'המסע של היום'))+chanukahBanner()+`<div class="hero" aria-hidden="false"><div class="ribbon"><span class="orn" aria-hidden="true"></span><b>תהלת ה׳</b><span class="orn r" aria-hidden="true"></span></div><p class="tagline">התפילה שלך, בכל מקום</p></div>`+searchBox()+siteBanner()+(P.on!==false&&P.src?`<figure class="rebbe"><span class="ring"><img src="${esc(P.src)}" alt="${esc(P.caption||'')}" width="400" height="400" fetchpriority="high"></span>${P.caption?`<figcaption>${esc(P.caption)}</figcaption>`:''}</figure>`:'')+`<div class="datepill">${esc(hebDateStr())}</div>`+weekStrip();
   h+=`<p class="zman">עכשיו: <b>${plan.label}</b> · ${esc(z.loc.name)}<br>זריחה ${hm(z.sunrise)} · חצות ${hm(z.chatzot)} · שקיעה ${hm(z.sunset)} · צאת הכוכבים ${hm(z.tzeit)}${new Date().getDay()===5?` · הדלקת נרות ${hm(z.candles)}`:''}</p>`;
   h+=`<button class="tile light" onclick="toggleVoiceMode()" aria-pressed="${cfg.voiceMode}"><span class="ic" aria-hidden="true">${icoOf('🔊')}</span><span class="t">${cfg.voiceMode?'מצב קולי לליקויי ראייה: פעיל':'הפעל מצב קולי לליקויי ראייה'}<small style="color:var(--muted)">הסידור מקריא לכם – בקול, בנחת, מילה במילה</small></span></button>`;
+  h+=`<button class="tile light" style="margin-top:12px" data-sr-toggle onclick="toggleSr()" aria-pressed="${!!cfg.sr}"><span class="ic" aria-hidden="true">${icoOf('🔊')}</span><span class="t"><span id="srLbl">${cfg.sr?'קורא מסך מובנה: פעיל':'הפעל קורא מסך מובנה'}</span><small style="color:var(--muted)">מקריא בקול כל כפתור, כותרת ופסקה – במגע, בעכבר או במקלדת</small></span></button>`;
   h+=`<div class="tiles" style="margin-top:14px">`;
   const it=id=>findItem(id);
   h=h.replace(/<div class="tiles" style="margin-top:14px">$/,'<div class="tiles home" style="margin-top:14px">');
@@ -1400,7 +1419,7 @@ function renderObj(it,opt={}){
       let inner = b.bold? `<span class="b">${esc(main)}</span>` : esc(main);
       if(tlMode==='both' && !isNote) inner+=`<span class="heb" lang="he" dir="rtl">${esc(shown)}</span>`;
       if(b.num) inner=`<span class="vn" aria-hidden="true">${tlMode!=='he'&&/[\u05D0-\u05EA]/.test(b.num)? (hebToNum(b.num)||b.num) : b.num}</span> `+inner;
-      const tla = tlMode==='he'? '' : ` lang="${LANG}" dir="ltr"`;
+      const tla = tlMode==='he'? (LANG!=='he'?' lang="he" dir="rtl"':'') : ` lang="${LANG}" dir="ltr"`;
       h+=`<p class="${cls}${tlMode!=='he'?' tl':''}"${tla} tabindex="0" data-say="${esc(b.x).replace(/"/g,'&quot;')}">${inner}</p>`;
     }
   }
@@ -1907,6 +1926,7 @@ function renderPanel(){
   <section class="pbox"><h3><span aria-hidden="true">⚙︎</span> הגדרות תצוגה</h3>
    <div class="plabel">גודל טקסט</div>
    <div class="psz" role="group" aria-label="גודל טקסט">${sz.map(([v,t,c])=>`<button class="${c}${Math.abs(ui-v)<.08?' on':''}" onclick="setUi(${v})" aria-label="גודל טקסט ${Math.round(v*100)}%">${t}</button>`).join('')}</div>
+   <label class="prow"><span><span aria-hidden="true">🔈</span> קורא מסך מובנה</span><input type="checkbox" class="tgl" data-sr-toggle ${cfg.sr?'checked':''} onchange="toggleSr(this.checked)"></label>
    <label class="prow"><span><span aria-hidden="true">◐</span> ניגודיות גבוהה</span><input type="checkbox" class="tgl" ${cfg.hc?'checked':''} onchange="cfg.hc=this.checked;saveCfg();applyCfg();renderPanel()"></label>
   </section>
   <section class="pbox"><h3><span aria-hidden="true">☀︎</span> זמני היום ב${esc(z.loc.name)}</h3>
@@ -2141,4 +2161,63 @@ try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ 
   applyPFont(); var pf=document.getElementById('sPFont');
   if(pf){ pf.value=cfg.pfont||'tanakh'; pf.onchange=function(){ cfg.pfont=pf.value; saveCfg(); applyPFont(); }; }
   document.querySelectorAll('.themebtn').forEach(function(b){ b.setAttribute('aria-label',body.classList.contains('dark')?'מעבר למסך בהיר':'מעבר למסך כהה'); });
+})();
+/* ===================== קורא מסך מובנה ===================== */
+(function(){
+  var body=document.body, lastEl=null, lastT=0, hovT=0, touchT=0, cur=null;
+  var SEL='button,a[href],input,select,[role=button],[role=menuitemradio],h1,h2,h3,.blk,p,li,dt,dd,label,legend,figcaption,.datepill,.tagline,.ribbon b,.amsg';
+  function tr(s){ try{ return LANG==='he'? s : trText(s); }catch(e){ return s; } }
+  function txt(el){ return (el.getAttribute('aria-label')||el.innerText||el.textContent||'').replace(/\s+/g,' ').trim(); }
+  function lbl(el){ return el.labels&&el.labels[0]? txt(el.labels[0]) : (el.getAttribute('aria-label')||el.placeholder||''); }
+  function describe(el){
+    var tag=el.tagName, role=el.getAttribute('role'), t;
+    if(tag==='INPUT'){
+      if(el.type==='checkbox') return lbl(el)+', '+tr(el.checked?'מסומן':'לא מסומן');
+      if(el.type==='range') return lbl(el)+', '+tr('מחוון');
+      return lbl(el)+', '+tr('שדה טקסט')+(el.value? ', '+el.value : '');
+    }
+    if(tag==='SELECT') return lbl(el)+', '+tr('רשימת בחירה')+', '+(el.selectedOptions[0]? el.selectedOptions[0].text : '');
+    if(el.classList.contains('blk')) return (LANG==='he'&&el.dataset.say)? el.dataset.say : txt(el);
+    t=txt(el);
+    if(tag==='BUTTON'||role==='button'||role==='menuitemradio'){ var on=el.getAttribute('aria-pressed')==='true'||el.getAttribute('aria-checked')==='true'||el.hasAttribute('aria-current'); return t+', '+tr('כפתור')+(on? ', '+tr('נבחר') : ''); }
+    if(tag==='A') return t+', '+tr('קישור');
+    if(/^H[1-6]$/.test(tag)) return tr('כותרת')+', '+t;
+    return t;
+  }
+  function pick(n){
+    if(!n||!n.closest) return null; var el=n.closest(SEL); if(!el||el.closest('[aria-hidden="true"]')) return null;
+    if(el.tagName==='LABEL'){ var c=el.control||el.querySelector('input,select'); if(c) el=c; }
+    return el;
+  }
+  function say(s){ if(!s||!window.speechSynthesis) return; try{ if(R_.playing) return; stopAll(); if(LANG==='he') deviceUtter(s); else sayInLang(s); }catch(e){} }
+  function speakEl(el,force){
+    if(!cfg.sr||!el) return; var now=Date.now(); if(!force&&el===lastEl&&now-lastT<1200) return;
+    lastEl=el; lastT=now; if(cur) cur.classList.remove('sr-cur'); cur=el; el.classList.add('sr-cur'); say(describe(el));
+  }
+  document.addEventListener('focusin',function(e){ if(!cfg.sr) return; var el=pick(e.target); if(!el) return; if(cfg.voiceMode&&el.tagName==='H1') return; speakEl(el); });
+  document.addEventListener('pointermove',function(e){ if(!cfg.sr||e.pointerType!=='mouse') return; var t=e.target; clearTimeout(hovT); hovT=setTimeout(function(){ speakEl(pick(t)); },170); },{passive:true});
+  document.addEventListener('touchend',function(e){ if(!cfg.sr) return; touchT=Date.now(); var p=e.changedTouches&&e.changedTouches[0]; if(!p) return; speakEl(pick(document.elementFromPoint(p.clientX,p.clientY)),true); },{passive:true});
+  document.addEventListener('change',function(e){ if(!cfg.sr) return; var el=pick(e.target); if(el&&el.id!=='sSr') setTimeout(function(){ speakEl(el,true); },60); });
+  document.addEventListener('keydown',function(e){
+    if(e.altKey&&e.shiftKey&&(e.code==='KeyS')){ e.preventDefault(); window.toggleSr(); return; }
+    if(cfg.sr&&e.key==='Control'){ try{ if(!R_.playing) stopAll(); }catch(x){} }
+  });
+  function sync(){
+    body.classList.toggle('sr-on',!!cfg.sr);
+    var a=document.getElementById('sSr'); if(a) a.checked=!!cfg.sr;
+    document.querySelectorAll('[data-sr-toggle]').forEach(function(x){ if(x.type==='checkbox') x.checked=!!cfg.sr; else x.setAttribute('aria-pressed',!!cfg.sr); });
+    var l=document.getElementById('srLbl'); if(l) l.textContent=tr(cfg.sr?'קורא מסך מובנה: פעיל':'הפעל קורא מסך מובנה');
+    if(!cfg.sr&&cur){ cur.classList.remove('sr-cur'); cur=null; }
+  }
+  window.toggleSr=function(on){
+    cfg.sr=(typeof on==='boolean')? on : !cfg.sr; saveCfg(); sync(); try{ unlockAudio(); }catch(e){}
+    var m=tr(cfg.sr?'קורא מסך פועל. העבירו את העכבר או האצבע על המסך, או נווטו במקש טאב, וכל כפתור וכותרת יוקראו בקול.':'קורא מסך כבוי.');
+    var live=document.getElementById('live'); if(live) live.textContent=m; lastEl=null;
+    if(window.speechSynthesis){ try{ if(!R_.playing){ stopAll(); if(LANG==='he') deviceUtter(m); else sayInLang(m); } }catch(e){} }
+  };
+  var cb=document.getElementById('sSr'); if(cb) cb.onchange=function(){ window.toggleSr(cb.checked); };
+  var app=document.getElementById('app'); if(app) new MutationObserver(sync).observe(app,{childList:true});
+  sync();
+  /* קישור דילוג לתוכן */
+  var sk=document.querySelector('a.skip'); if(sk) sk.addEventListener('click',function(e){ e.preventDefault(); var h=document.getElementById('h1')||app; if(h){ h.focus(); h.scrollIntoView({block:'start'}); } });
 })();

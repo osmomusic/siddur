@@ -39,7 +39,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" href="fonts/noto-sans-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="app.js?v=82277749" as="script">
+<link rel="preload" href="app.js?v=fa1d27d2" as="script">
 <link rel="preload" href="rebbe.webp" as="image" type="image/webp" fetchpriority="high">
 <style>
 @font-face{font-family:"Noto Sans Hebrew";src:url("fonts/noto-sans-hebrew.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
@@ -100,6 +100,11 @@ button,input,select{font-family:inherit;color:inherit}
 button{-webkit-tap-highlight-color:transparent}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .muted{color:var(--muted)}
+.skip{position:fixed;top:-80px;inset-inline-start:12px;z-index:100;padding:12px 20px;border-radius:999px;background:linear-gradient(135deg,var(--btn1),var(--btn2));color:var(--on-btn);font-weight:700;text-decoration:none;box-shadow:var(--sh3);transition:top .25s var(--ease)}
+.skip:focus{top:calc(12px + env(safe-area-inset-top))}
+main:focus{outline:none}
+.sr-cur{outline:3px solid var(--gold1)!important;outline-offset:3px;border-radius:12px}
+body.hc .sr-cur{outline-color:#00e5ff!important}
 :focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:10px}
 *{scrollbar-width:thin;scrollbar-color:var(--tint2) transparent}
 
@@ -546,6 +551,7 @@ body.hc figure.rebbe .ring::before{display:none}
 </head>
 <body>
 <script>(function(){try{var u=navigator.userAgent||"",t=navigator.maxTouchPoints||0;var tab=/iPad|Android|Tablet|Silk|Kindle|PlayBook/i.test(u)||(/Macintosh/.test(u)&&t>1)||(t>0&&window.matchMedia&&matchMedia("(pointer:coarse)").matches);if(tab)document.documentElement.classList.add("touch");}catch(e){}})();</script>
+<a class="skip" href="#app">דלג לתוכן הראשי</a>
 <div class="bsd" aria-hidden="true">בס״ד</div>
 <a class="devcredit" href="#about" aria-label="פיתוח תוכנה: OSMO Software’s" title="OSMO Software’s"><svg viewBox="0 0 132 26" width="108" height="21" aria-hidden="true" focusable="false" direction="ltr" style="direction:ltr;unicode-bidi:isolate"><defs><linearGradient id="osmoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc9c"/><stop offset=".55" stop-color="#c49a45"/><stop offset="1" stop-color="#8a6524"/></linearGradient></defs><circle cx="13" cy="13" r="10.5" fill="none" stroke="url(#osmoG)" stroke-width="2.6"/><path d="M6.5 13h3l1.6-4.2 2.6 8.4 2.2-6.2 1.1 2h3.5" fill="none" stroke="var(--navy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21.6" cy="6.6" r="2" fill="url(#osmoG)"/><text x="30" y="14.2" font-family="Frank Ruhl Libre,Georgia,serif" font-size="13.5" font-weight="900" letter-spacing="1.6" fill="var(--navy)">OSMO</text><text x="30.6" y="23.4" font-family="Noto Serif Hebrew,Georgia,serif" font-size="6.6" font-weight="700" letter-spacing="1.35" fill="url(#osmoG)">SOFTWARE’S ©</text></svg></a>
 <div id="live" class="sr" aria-live="polite" aria-atomic="true"></div>
@@ -556,7 +562,7 @@ body.hc figure.rebbe .ring::before{display:none}
 </header>
 <div class="shell">
 <nav id="side" aria-label="תפריט הסידור"></nav>
-<main id="app" class="wrap pre">
+<main id="app" class="wrap pre" tabindex="-1">
 <header class="top"><h1 id="h1" tabindex="-1">המסע של היום</h1><span class="hact"><button class="tbtn" aria-label="הקטנת טקסט" onclick="zoomText(-1)">א<small>−</small></button><button class="tbtn" aria-label="הגדלת טקסט" onclick="zoomText(1)">א<small>+</small></button><button class="iconbtn themebtn hdup" id="themeBtn" aria-label="מעבר למסך כהה" onclick="toggleTheme()"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2z"></path></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path></svg></button><button class="iconbtn langbtn hdup" aria-label="בחירת שפה" aria-haspopup="menu" aria-expanded="false" onclick="openLang(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.8 2.6 4 5.6 4 9s-1.2 6.4-4 9c-2.8-2.6-4-5.6-4-9s1.2-6.4 4-9z"></path></svg><b class="nolang langcode" dir="ltr">HE</b><svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"></path></svg></button><button class="iconbtn hdup" aria-label="הגדרות הקראה ונגישות" onclick="openSet()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"></path><circle cx="16" cy="7" r="2.5"></circle><circle cx="8" cy="17" r="2.5"></circle></svg></button></span></header>
 <div class="hero" aria-hidden="false"><div class="ribbon"><span class="orn" aria-hidden="true"></span><b>תהלת ה׳</b><span class="orn r" aria-hidden="true"></span></div><p class="tagline">התפילה שלך, בכל מקום</p></div>
 <form class="sbox" role="search" onsubmit="event.preventDefault();runSearch(this.q.value)"><label for="sq" class="sr">חיפוש תפילה, ברכה או פרק תהילים</label><span class="sic" aria-hidden="true">🔍</span><input id="sq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="חיפוש: ברכת המזון, תפילין, תהילים כ״ג…" oninput="runSearch(this.value,true)"><button type="submit" aria-label="חיפוש">חיפוש</button></form>
@@ -624,6 +630,8 @@ body.hc figure.rebbe .ring::before{display:none}
     </div>
     <label class="sw"><input type="checkbox" id="sVoiceMode"> מצב קולי לליקויי ראייה</label>
     <div class="field" style="margin-top:0"><small>מכריז בקול על כל מסך, מתחיל להקריא אוטומטית כשנכנסים לתפילה, והחלקה ימינה/שמאלה על הטקסט עוברת פסקה. משתמשי VoiceOver יכולים להשאיר כבוי ולהשתמש בכפתורי הנגן.</small></div>
+    <label class="sw"><input type="checkbox" id="sSr"> קורא מסך מובנה – מקריא בקול כל כפתור וכותרת</label>
+    <div class="field" style="margin-top:0"><small>מופעל גם בקיצור המקשים Alt+Shift+S. מקש Ctrl עוצר את ההקראה. מי שמשתמש ב-VoiceOver, TalkBack או NVDA יכול להשאיר כבוי – האתר מותאם להם.</small></div>
     <label class="sw"><input type="checkbox" id="sAuto"> המשך אוטומטי לפסקה הבאה</label>
     <label class="sw"><input type="checkbox" id="sNikud"> הצג ניקוד</label>
     <div class="field">
@@ -640,7 +648,7 @@ body.hc figure.rebbe .ring::before{display:none}
   </div>
 </dialog>
 
-<script src="app.js?v=82277749" defer></script>
+<script src="app.js?v=fa1d27d2" defer></script>
 
 </body>
 </html>
