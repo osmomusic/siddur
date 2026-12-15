@@ -39,7 +39,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" href="fonts/noto-sans-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="app.js?v=428b5260" as="script">
+<link rel="preload" href="app.js?v=82277749" as="script">
 <link rel="preload" href="rebbe.webp" as="image" type="image/webp" fetchpriority="high">
 <style>
 @font-face{font-family:"Noto Sans Hebrew";src:url("fonts/noto-sans-hebrew.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
@@ -127,6 +127,8 @@ body.scrolled #sprog{opacity:1}
 dialog{zoom:min(var(--ui,1),1.5);width:calc(92vw / min(var(--ui,1),1.5))}
 .prayer{zoom:calc(1 / var(--ui,1))}
 #app>*{animation:viewIn .45s var(--ease) backwards}
+#app.pre>*{animation:none}
+#app.pre figure.rebbe .ring{animation:none}
 @keyframes viewIn{from{opacity:0}to{opacity:1}}
 @keyframes popIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 .rv{opacity:0;transform:translateY(18px) scale(.985);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0ms)}
@@ -554,7 +556,14 @@ body.hc figure.rebbe .ring::before{display:none}
 </header>
 <div class="shell">
 <nav id="side" aria-label="תפריט הסידור"></nav>
-<main id="app" class="wrap"></main>
+<main id="app" class="wrap pre">
+<header class="top"><h1 id="h1" tabindex="-1">המסע של היום</h1><span class="hact"><button class="tbtn" aria-label="הקטנת טקסט" onclick="zoomText(-1)">א<small>−</small></button><button class="tbtn" aria-label="הגדלת טקסט" onclick="zoomText(1)">א<small>+</small></button><button class="iconbtn themebtn hdup" id="themeBtn" aria-label="מעבר למסך כהה" onclick="toggleTheme()"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2z"></path></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path></svg></button><button class="iconbtn langbtn hdup" aria-label="בחירת שפה" aria-haspopup="menu" aria-expanded="false" onclick="openLang(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.8 2.6 4 5.6 4 9s-1.2 6.4-4 9c-2.8-2.6-4-5.6-4-9s1.2-6.4 4-9z"></path></svg><b class="nolang langcode" dir="ltr">HE</b><svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"></path></svg></button><button class="iconbtn hdup" aria-label="הגדרות הקראה ונגישות" onclick="openSet()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"></path><circle cx="16" cy="7" r="2.5"></circle><circle cx="8" cy="17" r="2.5"></circle></svg></button></span></header>
+<div class="hero" aria-hidden="false"><div class="ribbon"><span class="orn" aria-hidden="true"></span><b>תהלת ה׳</b><span class="orn r" aria-hidden="true"></span></div><p class="tagline">התפילה שלך, בכל מקום</p></div>
+<form class="sbox" role="search" onsubmit="event.preventDefault();runSearch(this.q.value)"><label for="sq" class="sr">חיפוש תפילה, ברכה או פרק תהילים</label><span class="sic" aria-hidden="true">🔍</span><input id="sq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="חיפוש: ברכת המזון, תפילין, תהילים כ״ג…" oninput="runSearch(this.value,true)"><button type="submit" aria-label="חיפוש">חיפוש</button></form>
+<div id="sres" aria-live="polite"></div>
+<figure class="rebbe"><span class="ring"><img src="rebbe.webp" alt="הרבי מליובאוויטש" width="400" height="400" fetchpriority="high"></span><figcaption>הרבי מליובאוויטש</figcaption></figure>
+</main>
+<script>(function(){try{var c=JSON.parse(localStorage.getItem('siddurCfg')||'{}'),q=new URLSearchParams(location.search),b=document.body,th=c.theme||'auto';if(c.hc)b.classList.add('hc');else if(th==='dark'||(th==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))b.classList.add('dark');if((location.hash&&location.hash!=='#')||q.get('q')||((q.get('lang')||c.lang||'he')!=='he'))document.getElementById('app').innerHTML='';}catch(e){}})();</script>
 <aside id="dpanel" aria-label="נגישות וזמני היום"></aside>
 </div>
 <div class="skyline" aria-hidden="true"></div>
@@ -631,7 +640,7 @@ body.hc figure.rebbe .ring::before{display:none}
   </div>
 </dialog>
 
-<script src="app.js?v=428b5260" defer></script>
+<script src="app.js?v=82277749" defer></script>
 
 </body>
 </html>

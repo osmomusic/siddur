@@ -2134,6 +2134,7 @@ try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ 
   };
   document.addEventListener('pointerdown',function(e){ if(menu&&!menu.contains(e.target)&&!(menuBtn&&menuBtn.contains(e.target))) closeLang(); });
   addEventListener('scroll',closeLang,{passive:true}); addEventListener('resize',closeLang);
+  addEventListener('hashchange',function(){ if(app) app.classList.remove('pre'); },{once:true});
   document.querySelectorAll('.langcode').forEach(function(el){ el.textContent=LANG.toUpperCase(); });
   /* גופן התפילה */
   function applyPFont(){ body.classList.toggle('pf-sans',cfg.pfont==='sans'); }
