@@ -1322,7 +1322,7 @@ setInterval(()=>{ try{ if(location.hash.replace('#','')==='' && !R_.playing){ co
 function renderHome(){
   stopReading(); R_.blocks=[]; updPlayer(); setTab(''); lastMenu='';
   const plan=prayerPlan(); planKey=plan.key; const tod=plan.ids, z=plan.z;
-  const P={...(SITE.photo||{})}; if(!/^[\w.-]+\.(jpe?g|png|webp)$/i.test(P.src||'')) P.src='rebbe.jpg';
+  const P={...(SITE.photo||{})}; if(!/^[\w.-]+\.(jpe?g|png|webp)$/i.test(P.src||'')) P.src='rebbe.webp';
   let h=homeHeader(esc(SITE.homeTitle||'המסע של היום'))+chanukahBanner()+`<div class="hero" aria-hidden="false"><div class="ribbon"><span class="orn" aria-hidden="true"></span><b>תהלת ה׳</b><span class="orn r" aria-hidden="true"></span></div><p class="tagline">התפילה שלך, בכל מקום</p></div>`+searchBox()+siteBanner()+(P.on!==false&&P.src?`<figure class="rebbe"><span class="ring"><img src="${esc(P.src)}" alt="${esc(P.caption||'')}" width="400" height="400" fetchpriority="high"></span>${P.caption?`<figcaption>${esc(P.caption)}</figcaption>`:''}</figure>`:'')+`<div class="datepill">${esc(hebDateStr())}</div>`+weekStrip();
   h+=`<p class="zman">עכשיו: <b>${plan.label}</b> · ${esc(z.loc.name)}<br>זריחה ${hm(z.sunrise)} · חצות ${hm(z.chatzot)} · שקיעה ${hm(z.sunset)} · צאת הכוכבים ${hm(z.tzeit)}${new Date().getDay()===5?` · הדלקת נרות ${hm(z.candles)}`:''}</p>`;
   h+=`<button class="tile light" onclick="toggleVoiceMode()" aria-pressed="${cfg.voiceMode}"><span class="ic" aria-hidden="true">${icoOf('🔊')}</span><span class="t">${cfg.voiceMode?'מצב קולי לליקויי ראייה: פעיל':'הפעל מצב קולי לליקויי ראייה'}<small style="color:var(--muted)">הסידור מקריא לכם – בקול, בנחת, מילה במילה</small></span></button>`;
