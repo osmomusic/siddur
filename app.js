@@ -911,6 +911,8 @@ TR['SEO_P1']=['Siddur Tehillat Hashem in Nusach Chabad (Nusach Ha’Ari) – the
 TR['SEO_P2']=['Includes Shacharit, Mincha and Maariv, quick tefillin, bedtime Shema, Shabbat candles, Havdalah, Chanukah, Grace after meals, blessings on food, daily Tehillim, verses by name and your personal psalm. The interface is available in Hebrew, English, Spanish, French and Russian.','Incluye Shajarit, Minjá y Arvit, tefilín rápido, Shemá antes de dormir, velas de Shabat, Havdalá, Janucá, Birkat Hamazón, bendiciones sobre alimentos, Tehilim diario, versículos según el nombre y el salmo personal. Interfaz en hebreo, inglés, español, francés y ruso.','Comprend Cha’harit, Min’ha et Arvit, tefilin express, Chéma du coucher, bougies de Chabbat, Havdala, ’Hanouka, Birkat Hamazone, bénédictions alimentaires, Tehilim du jour, versets selon le prénom et psaume personnel. Interface en hébreu, anglais, espagnol, français et russe.','Шахарит, Минха и Маарив, быстрое наложение тфилин, Шма перед сном, субботние свечи, авдала, Ханука, Биркат а-мазон, благословения на еду, Теилим на каждый день, стихи по имени и личный псалом. Интерфейс на иврите, английском, испанском, французском и русском.'];
 TR['דבר מלכות']=['Dvar Malchus','Dvar Maljut','Dvar Malkhout','Двар Малхут'];
 TR['החוברת השבועית מאוצר תורתו של הרבי']=['The weekly booklet of the Rebbe’s teachings','Folleto semanal – se abre en el sitio de Dvar Maljut','Livret hebdomadaire – s’ouvre sur le site Dvar Malkhout','Еженедельная брошюра – откроется на сайте «Двар Малхут»'];
+TR['הכל לבר מצווה']=['Everything for the Bar Mitzvah','Todo para el Bar Mitzvá','Tout pour la Bar-Mitsva','Всё для бар-мицвы'];
+TR['מורים, מציאת הפרשה, בתי כנסת, תשמישי קדושה, דיג׳יי, צלמים ואולמות']=['Tutors, find your Torah portion, synagogues, Judaica, DJs, photographers and halls','Maestros, su parashá, sinagogas, artículos sagrados, DJ, fotógrafos y salones','Professeurs, votre paracha, synagogues, objets de culte, DJ, photographes et salles','Учителя, ваша глава Торы, синагоги, иудаика, диджеи, фотографы и залы'];
 TR['לימוד']=['Study','Estudio','Étude','Изучение'];
 TR['התפילה מוצגת בתעתיק. ההקראה הקולית בעברית. אפשר לשנות בהגדרות.']=['The prayer is shown in transliteration; the audio is read in Hebrew. You can change this in Settings.','La oración se muestra transliterada; la lectura en voz alta es en hebreo. Puede cambiarlo en Ajustes.','La prière est affichée en translittération ; la lecture audio est en hébreu. Modifiable dans Réglages.','Молитва показана в транслитерации; озвучивание – на иврите. Это можно изменить в настройках.'];
 TR['הצגת התפילות בשפה שנבחרה']=['How to show the prayers','Cómo mostrar las oraciones','Affichage des prières','Как показывать молитвы'];
@@ -1277,12 +1279,21 @@ ICO['💬']=SV(`<defs>${GOLD}<linearGradient id="gBub" x1="0" y1="0" x2="1" y2="
 ICO['📜']=ICO['🙏'];
 ICO['🌅']=ICO['🌄']; ICO['✨']=ICO['🕯️']; ICO['⭐']=ICO['🌙'];
 let _icoN=0;
+/* ספר תורה – הכל לבר מצווה */
+ICO['🎉']=SV(`<defs>${GOLD}<linearGradient id="gPar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ecdcb8"/></linearGradient><linearGradient id="gWd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a2b"/><stop offset=".5" stop-color="#c58b4a"/><stop offset="1" stop-color="#6e4520"/></linearGradient></defs>
+<rect x="18" y="16" width="28" height="32" rx="2" fill="url(#gPar)" stroke="#b99a5a" stroke-width="1"/>
+<path d="M32 23l2.6 4.5h-5.2z M32 35l-2.6-4.5h5.2z" fill="none" stroke="#1e3a9e" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M24 40h16M24 44h11" stroke="#8c7a55" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="10" y="12" width="9" height="40" rx="4" fill="url(#gWd)"/><rect x="45" y="12" width="9" height="40" rx="4" fill="url(#gWd)"/>
+<path d="M14.5 4v8M14.5 52v8M49.5 4v8M49.5 52v8" stroke="url(#gWd)" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="14.5" cy="5" r="3.2" fill="url(#gGold)"/><circle cx="49.5" cy="5" r="3.2" fill="url(#gGold)"/><circle cx="14.5" cy="59" r="2.6" fill="url(#gGold)"/><circle cx="49.5" cy="59" r="2.6" fill="url(#gGold)"/>`);
 const icoOf=(e)=>{ const v=ICO[e]; if(!v) return e; const n='_'+(++_icoN); return v.replace(/id="(g\w+)"/g,(m,a)=>`id="${a}${n}"`).replace(/url\(#(g\w+)\)/g,(m,a)=>`url(#${a}${n})`); };
 
 const TILE_COLORS={lagbaomer:5,lulav:3,roshchodesh:6,regalim:2,nisan:4,haggadah:1,sukkot:3,simchattorah:0,shavuot:7,yotzrot:4,purim:5,fasts:6,minchaerevshabbat:2,shir:5,hashkama:0,tefillin:6,shacharit:2,mincha:5,maariv:6,bedtime:7,candles:4,nishmat:3,havdalah:1,chanukah:2,food:3,bentch:1,meein:4,sight:7,special:0};
 function tile(id,icon,title,sub,c,extra){ return `<button class="tile c${c}" onclick="go('${id}')"${extra||''}><span class="ic" aria-hidden="true">${icoOf(icon)}</span><span class="t">${title}${sub?`<small>${sub}</small>`:''}</span><span class="chev" aria-hidden="true">‹</span></button>`; }
 function extTile(url,icon,title,sub,c){ return `<a class="tile c${c}" href="${url}" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">${icoOf(icon)}</span><span class="t">${title}<small>${sub}</small></span><span class="chev" aria-hidden="true">↗</span></a>`; }
 const DM_TILE=()=>extTile('https://dvarmalchus.org/','📜','דבר מלכות','החוברת השבועית מאוצר תורתו של הרבי',6);
+const BM_TILE=()=>extTile('https://barmizvah.net/','🎉','הכל לבר מצווה','מורים, מציאת הפרשה, בתי כנסת, תשמישי קדושה, דיג׳יי, צלמים ואולמות',2);
 function weekStrip(){
   const now=new Date(); const wdN=['א','ב','ג','ד','ה','ו','ש']; let h='<div class="week" aria-hidden="true">';
   for(let k=-3;k<=3;k++){ const d=new Date(now.getTime()+k*864e5); const hd=hebDayOfMonth(d);
@@ -1355,6 +1366,7 @@ function renderHome(){
   h+=tile('remind','⏰','מתזכר תפילה','הזמן הנכון לכל תפילה – ישר אל לוח השנה',0);
   h+=tile('bentch','🍞','ברכת המזון','',1);
   h+=DM_TILE();
+  h+=BM_TILE();
   h+=tile('siddur','📚','כל הסידור','כל התפילות והברכות – במקום אחד',7);
   h+=`</div>`;
   h+=`<section class="seo" aria-labelledby="seoH"><h2 id="seoH" class="grp">על הסידור</h2><p>${esc(T('SEO_P1'))}</p><p>${esc(T('SEO_P2'))}</p></section>`;
