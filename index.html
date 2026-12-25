@@ -524,6 +524,13 @@ body.ltr .amsg.me{align-self:flex-end} body.ltr .amsg.bot{align-self:flex-start}
 html.touch .shell{display:block}
 html.touch #topnav,html.touch #dpanel{display:none}
 
+.sitelinks{max-width:1240px;margin:-110px auto 0;padding:0 20px 130px;position:relative;z-index:1}
+.sitelinks h2{font-size:14px;font-weight:700;color:var(--muted);letter-spacing:1px;margin:0 4px 10px}
+.slk{display:flex;flex-wrap:wrap;gap:7px}
+.slk a{padding:6px 13px;border-radius:999px;background:var(--glass);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;transition:background-color .2s,transform .2s}
+.slk a:hover{background:var(--tint2);transform:translateY(-1px)}
+body.reading .sitelinks{display:none}
+body.hc .slk a{background:#000;color:#ffef3a;border:2px solid #ffef3a}
 /* ===================== מעבר ערכת צבעים ===================== */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 
@@ -587,6 +594,7 @@ body.hc figure.rebbe .ring::before{display:none}
   <div class="pstat" id="pstat" aria-hidden="true"></div>
 </div>
 
+<footer class="sitelinks" aria-label="כל התפילות באתר"><h2>תפילות וברכות – דף לכל תפילה</h2><div class="slk"><a href="/תפילות/"><b>כל התפילות והברכות</b></a><a href="/תהילים/"><b>ספר תהילים – 150 פרקים</b></a><a href="/סדר-השכמת-הבוקר/">סדר השכמת הבוקר</a><a href="/מודה-אני/">מודה אני ונטילת ידיים</a><a href="/אשר-יצר/">ברכת אשר יצר</a><a href="/אלהי-נשמה/">אלהי נשמה</a><a href="/ברכות-השחר/">ברכות השחר</a><a href="/ברכות-התורה/">ברכות התורה</a><a href="/ברכת-הטלית/">ברכת הטלית</a><a href="/תפילת-שחרית/">שחרית לימות החול</a><a href="/ברוך-שאמר/">ברוך שאמר</a><a href="/אשרי/">אשרי יושבי ביתך</a><a href="/ישתבח/">ישתבח שמך</a><a href="/קריאת-שמע/">קריאת שמע</a><a href="/תפילת-שמונה-עשרה/">תפילת שמונה עשרה (עמידה)</a><a href="/עלינו-לשבח/">עלינו לשבח</a><a href="/הנחת-תפילין/">הנחת תפילין מהירה</a><a href="/תפילת-מנחה/">מנחה לימות החול</a><a href="/תפילת-ערבית/">ערבית לימות החול</a><a href="/קריאת-שמע-שעל-המיטה/">קריאת שמע שעל המיטה</a><a href="/מנחה-לערב-שבת/">מנחה לערב שבת</a><a href="/הדלקת-נרות-שבת/">סדר הדלקת נרות שבת</a><a href="/נשמת-כל-חי/">נשמת כל חי</a><a href="/הבדלה/">הבדלה</a><a href="/לג-בעומר/">שירים לל״ג בעומר</a><a href="/נטילת-לולב/">סדר נטילת לולב</a><a href="/ראש-חודש/">לראש חודש</a><a href="/שלש-רגלים/">לשלש רגלים</a><a href="/ברכת-האילנות/">ניסן</a><a href="/הגדה-של-פסח/">הגדה של פסח</a><a href="/ברכת-לישב-בסוכה/">סוכות</a><a href="/שבועות/">שבועות</a><a href="/הדלקת-נרות-חנוכה/">חנוכה</a><a href="/פורים/">פורים</a><a href="/תעניות/">תעניות ואבלות</a><a href="/ברכות-הנהנין/">מה מברכים?</a><a href="/שיר-המעלות/">שיר המעלות</a><a href="/ברכת-המזון/">ברכת המזון</a><a href="/ברכה-מעין-שלוש/">ברכה מעין שלוש</a><a href="/ברכות-הראייה-והריח/">ברכות הראייה והריח</a><a href="/שהחיינו-הגומל-תפילת-הדרך/">ברכות מיוחדות</a></div></footer>
 <nav class="tabbar" id="tabbar" aria-label="ניווט ראשי">
   <button data-t="siddur" onclick="go('siddur')"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7c-2-1.6-5-2-8-1.5v12c3-.5 6-.1 8 1.5 2-1.6 5-2 8-1.5v-12c-3-.5-6-.1-8 1.5z"/><path d="M12 7v12"/></svg></span>סידור</button>
   <button data-t="teh" onclick="go('teh')"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4h10a1 1 0 0 1 1 1v15H7.5A2.5 2.5 0 0 1 5 17.5V6a2 2 0 0 1 2-2z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H18"/><path d="M10 4v6l2-1.6 2 1.6V4"/></svg></span>תהילים</button>
